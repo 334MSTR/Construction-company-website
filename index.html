@@ -1,0 +1,3475 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NYAMALAHI CIVIL WORKS</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Sans:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* RESET & TOKENS */
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      :root {
+        --purple: #6b6bae;
+        --purple-dark: #4f4f8a;
+        --teal: #4a7c6f;
+        --teal-light: #5a8a7d;
+        --teal-bg: #e0edea;
+        --dark: #2e3a4a;
+        --footer: #2e4a44;
+        --bg: #f0eee8;
+        --bg2: #e8e6df;
+        --white: #fff;
+        --text: #1a1a1a;
+        --text2: #555;
+        --text3: #888;
+        --border: #ddd;
+        --font-display: "Playfair Display", Georgia, serif;
+        --font: "DM Sans", system-ui, sans-serif;
+        --nav-h: 58px;
+        --radius: 4px;
+        --radius-lg: 8px;
+        --shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        font-family: var(--font);
+        background: var(--bg);
+        color: var(--text);
+        overflow-x: hidden;
+      }
+      img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      a {
+        text-decoration: none;
+        color: inherit;
+      }
+      button {
+        cursor: pointer;
+        font-family: var(--font);
+      }
+
+      /* NAV */
+
+      nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 900;
+        background: var(--purple);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 2.5rem;
+        height: var(--nav-h);
+      }
+      .nav-logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: #fff;
+        font-size: 15px;
+        font-weight: 500;
+        letter-spacing: 0.5px;
+      }
+      .nav-logo svg {
+        width: 28px;
+        height: 28px;
+        flex-shrink: 0;
+      }
+      .nav-links {
+        display: flex;
+        gap: 2rem;
+      }
+      .nav-links a {
+        color: rgba(255, 255, 255, 0.8);
+        font-size: 12px;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        padding-bottom: 2px;
+        transition: color 0.2s;
+      }
+      .nav-links a:hover {
+        color: #fff;
+      }
+      .nav-links a.active {
+        color: #fff;
+        border-bottom: 2px solid #fff;
+      }
+      .hamburger {
+        display: none;
+        flex-direction: column;
+        gap: 5px;
+        background: none;
+        border: none;
+        padding: 6px;
+      }
+      .hamburger span {
+        display: block;
+        width: 22px;
+        height: 2px;
+        background: #fff;
+        border-radius: 2px;
+        transition: all 0.3s;
+      }
+      .hamburger.open span:nth-child(1) {
+        transform: translateY(7px) rotate(45deg);
+      }
+      .hamburger.open span:nth-child(2) {
+        opacity: 0;
+      }
+      .hamburger.open span:nth-child(3) {
+        transform: translateY(-7px) rotate(-45deg);
+      }
+      .mobile-menu {
+        display: none;
+        position: fixed;
+        top: var(--nav-h);
+        left: 0;
+        right: 0;
+        z-index: 899;
+        background: var(--purple-dark);
+        flex-direction: column;
+        padding: 1rem 0;
+      }
+      .mobile-menu.open {
+        display: flex;
+      }
+      .mobile-menu a {
+        color: rgba(255, 255, 255, 0.85);
+        font-size: 13px;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        padding: 1rem 2rem;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      }
+      .mobile-menu a:hover,
+      .mobile-menu a.active {
+        color: #fff;
+        background: rgba(255, 255, 255, 0.06);
+      }
+
+      /* PAGE WRAPPER */
+
+      .page {
+        display: none;
+        padding-top: var(--nav-h);
+      }
+      .page#page-projects,
+      .page#page-services {
+        background: #fff;
+      }
+      .page.active {
+        display: block;
+      }
+
+      /* HOME */
+
+      .hero {
+        position: relative;
+        min-height: 420px;
+        /*background:linear-gradient(160deg,#3d5c35 0%,#5a7a50 30%,#8aad7a 60%,#b8d4b0 100%);*/
+        display: flex;
+        align-items: center;
+        overflow: hidden;
+        background-size: cover;
+        background-position: center 30%;
+      }
+      .hero-overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          90deg,
+          rgba(30, 50, 25, 0.55) 0%,
+          transparent 65%
+        );
+      }
+      .hero-content {
+        position: relative;
+        z-index: 2;
+        padding: 4rem 2.5rem;
+        max-width: 520px;
+      }
+      .hero-content h1 {
+        font-family: var(--font-display);
+        font-size: clamp(2rem, 5vw, 3rem);
+        color: #fff;
+        line-height: 1.15;
+        margin-bottom: 0.75rem;
+      }
+      .hero-content p {
+        color: rgba(255, 255, 255, 0.88);
+        font-size: 15px;
+        font-style: italic;
+        margin-bottom: 1.75rem;
+      }
+      .btn-hero {
+        background: var(--teal);
+        color: #fff;
+        border: none;
+        padding: 11px 26px;
+        font-size: 13px;
+        border-radius: var(--radius);
+        font-weight: 500;
+        transition: background 0.2s;
+      }
+      .btn-hero:hover {
+        background: #3a6c5f;
+      }
+
+      .section-why,
+      .section-process,
+      .section-showcase,
+      .section-cta {
+        padding: 3rem 2.5rem;
+      }
+
+      .why-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 16px;
+      }
+
+      .why-card {
+        background: #fff;
+        border-radius: var(--radius);
+        padding: 1.5rem;
+        text-align: center;
+      }
+
+      .process-strip {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 16px;
+      }
+
+      .process-step {
+        background: #fff;
+        padding: 1.5rem;
+        border-radius: var(--radius);
+        text-align: center;
+      }
+
+      .process-step span {
+        font-size: 28px;
+        font-weight: 700;
+        opacity: 0.25;
+      }
+
+      .showcase-banner {
+        min-height: 340px;
+        border-radius: var(--radius);
+        background: linear-gradient(135deg, #a0c090, #6a9a7a, #4a7a60);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .showcase-overlay {
+        text-align: center;
+        color: #fff;
+      }
+
+      .section-cta {
+        text-align: center;
+        background: var(--bg2);
+      }
+
+      @media (max-width: 900px) {
+        .why-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+
+        .process-strip {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+
+      @media (max-width: 400px) {
+        .why-grid,
+        .process-strip {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      /* FEATURED PROJECTS */
+
+      .section-fp {
+        background: var(--bg);
+        padding: 3rem 2.5rem;
+      }
+      .sec-label {
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 2.5px;
+        text-transform: uppercase;
+        color: var(--text);
+        margin-bottom: 1.5rem;
+      }
+      .fp-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+        margin-bottom: 2rem;
+      }
+      .fp-card {
+        background: #fff;
+        border-radius: var(--radius);
+        overflow: hidden;
+        cursor: pointer;
+        transition:
+          transform 0.2s,
+          box-shadow 0.2s;
+      }
+      .fp-card:hover {
+        transform: translateY(-3px);
+        box-shadow: var(--shadow);
+      }
+      .fp-img {
+        height: 160px;
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        overflow: hidden;
+      }
+      .fp-img.v2 {
+        height: 160px;
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        overflow: hidden;
+      }
+      .fp-img.v3 {
+        height: 160px;
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        overflow: hidden;
+      }
+      .fp-body {
+        padding: 14px 16px 16px;
+      }
+      .fp-body h3 {
+        font-size: 14px;
+        font-weight: 600;
+        margin-bottom: 4px;
+      }
+      .fp-body .specs {
+        font-size: 12px;
+        color: var(--text3);
+        margin-bottom: 8px;
+      }
+      .fp-body .vl {
+        font-size: 10px;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        font-weight: 600;
+        color: var(--text);
+      }
+      .btn-outline {
+        display: block;
+        width: fit-content;
+        margin: 0 auto;
+        border: 1px solid #aaa;
+        background: transparent;
+        color: var(--text);
+        padding: 10px 32px;
+        font-size: 13px;
+        border-radius: var(--radius);
+        transition: all 0.2s;
+      }
+      .btn-outline:hover {
+        border-color: var(--text);
+        background: var(--text);
+        color: #fff;
+      }
+
+      /* SERVICES STRIP */
+
+      .section-svc {
+        background: var(--teal-light);
+        padding: 3rem 2.5rem;
+      }
+      .section-svc .sec-label {
+        color: #fff;
+        text-align: center;
+      }
+      .svc-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+      }
+      .svc-card {
+        background: rgba(255, 255, 255, 0.13);
+        border-radius: var(--radius);
+        padding: 1.25rem;
+      }
+      .svc-card svg {
+        width: 36px;
+        height: 36px;
+        margin-bottom: 10px;
+        opacity: 0.9;
+      }
+      .svc-card h3 {
+        font-size: 14px;
+        font-weight: 600;
+        color: #fff;
+        margin-bottom: 5px;
+      }
+      .svc-card p {
+        font-size: 12px;
+        color: rgba(255, 255, 255, 0.8);
+        line-height: 1.5;
+      }
+
+      /* STATS */
+
+      .section-stats {
+        background: var(--bg2);
+        padding: 2.5rem;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .stat-item {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 16px;
+        padding: 1rem;
+        border-right: 1px solid #ccc;
+      }
+      .stat-item:last-child {
+        border-right: none;
+      }
+      .stat-num {
+        font-size: 2rem;
+        font-weight: 700;
+        color: var(--text);
+      }
+      .stat-lbl {
+        font-size: 12px;
+        color: var(--text3);
+        margin-top: 2px;
+      }
+
+      /*  PROJECTS */
+
+      .proj-header {
+        padding: 2.5rem 2.5rem 1.5rem;
+        background: #fff;
+      }
+      .proj-header h1 {
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 2.5px;
+        text-transform: uppercase;
+        margin-bottom: 0.75rem;
+      }
+      .proj-header p {
+        font-size: 14px;
+        color: var(--text2);
+        line-height: 1.7;
+        max-width: 560px;
+      }
+      .proj-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+        padding: 0 2.5rem 3rem;
+        background: #fff;
+      }
+      .proj-card {
+        background: #fff;
+        border-radius: var(--radius);
+        overflow: hidden;
+        cursor: pointer;
+        transition:
+          transform 0.2s,
+          box-shadow 0.2s;
+      }
+      .proj-card:hover {
+        transform: translateY(-3px);
+        box-shadow: var(--shadow);
+      }
+      .proj-card-img {
+        height: 180px;
+      }
+      .proj-card-body {
+        padding: 14px 16px 16px;
+      }
+      .proj-card-body h3 {
+        font-size: 15px;
+        font-weight: 600;
+        margin-bottom: 4px;
+      }
+      .proj-card-body .specs {
+        font-size: 12px;
+        color: var(--text3);
+        margin-bottom: 8px;
+      }
+      .proj-card-body .vl {
+        font-size: 10px;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        font-weight: 600;
+        color: var(--text);
+      }
+      .psec-lbl {
+        font-size: 14px;
+        font-weight: 800;
+        text-transform: uppercase;
+        margin-left: 3%;
+        margin-bottom: 2%;
+      }
+
+      /*ROADS GALLERY SECTION*/
+
+      .roads-section {
+         margin-top:50px;
+        }
+        .road-card {
+            margin-bottom:50px;
+        }
+        .road-images {
+            display:flex;
+            gap:20px;
+            flex-wrap:wrap;
+        }
+        .road-images img {
+
+            width:calc(50% - 10px);
+            height:300px;
+            object-fit:cover;
+            border-radius:20px;
+
+        }
+        .road-description {
+
+            margin-top:20px;
+
+        }
+
+        @media(max-width:700px){
+
+            .road-images img {
+
+                width:100%;
+
+            }
+
+}
+
+      /*BRIDGE PROJECT GALLERY*/
+      .bridge-section {
+    margin-top:50px;
+}
+
+
+.bridge-card {
+    margin-bottom:50px;
+}
+
+
+.bridge-images {
+    display:flex;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+
+.bridge-images img {
+
+    width:calc(50% - 10px);
+    height:300px;
+    object-fit:cover;
+    border-radius:20px;
+
+}
+
+
+.bridge-description {
+
+    margin-top:20px;
+
+}
+
+
+
+@media(max-width:700px){
+
+    .bridge-images img {
+
+        width:100%;
+
+    }
+
+}
+
+      /* DETAIL */
+
+      .detail-back {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 1.5rem 2.5rem 0;
+        cursor: pointer;
+        color: var(--teal);
+        font-size: 13px;
+        font-weight: 500;
+        width: fit-content;
+      }
+      .detail-back:hover {
+        color: #3a6c5f;
+      }
+      .detail-back svg {
+        width: 16px;
+        height: 16px;
+      }
+      .detail-hero {
+        padding: 1.5rem 2.5rem 0;
+      }
+      .detail-hero h1 {
+        font-family: var(--font-display);
+        font-size: 1.6rem;
+        margin-bottom: 4px;
+      }
+      .detail-hero .specs {
+        font-size: 13px;
+        color: #666;
+        margin-bottom: 1rem;
+      }
+      .detail-hero .desc {
+        font-size: 14px;
+        color: var(--text2);
+        line-height: 1.7;
+        max-width: 640px;
+        margin-bottom: 1.25rem;
+      }
+      .tags-row {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-bottom: 2rem;
+      }
+      .tag {
+        background: rgba(74, 124, 111, 0.1);
+        color: #2e5c52;
+        font-size: 11px;
+        padding: 3px 12px;
+        border-radius: 20px;
+        font-weight: 500;
+      }
+      .gallery-section {
+        padding: 0 2.5rem 2rem;
+      }
+      .gallery-lbl {
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--text3);
+        margin-bottom: 1rem;
+        margin-top: 1.5rem;
+      }
+      .gallery-main {
+        width: 100%;
+        height: 320px;
+        border-radius: var(--radius);
+        overflow: hidden;
+        position: relative;
+        margin-bottom: 10px;
+      }
+      .gm-ph {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .gallery-main .view-badge {
+        position: absolute;
+        bottom: 12px;
+        left: 16px;
+        background: rgba(0, 0, 0, 0.5);
+        color: #fff;
+        font-size: 10px;
+        padding: 3px 10px;
+        border-radius: 12px;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+      }
+      .gallery-thumbs {
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        gap: 8px;
+      }
+      .g-thumb {
+        height: 80px;
+        border-radius: var(--radius);
+        overflow: hidden;
+        cursor: pointer;
+        opacity: 0.65;
+        transition: opacity 0.2s;
+        position: relative;
+      }
+      .g-thumb:hover,
+      .g-thumb.active {
+        opacity: 1;
+        outline: 2px solid var(--teal);
+      }
+      .g-thumb-ph {
+        width: 100%;
+        height: 100%;
+      }
+      .g-thumb-lbl {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: rgba(0, 0, 0, 0.5);
+        color: #fff;
+        font-size: 9px;
+        text-align: center;
+        padding: 2px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+      .detail-cards {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+        padding: 0 2.5rem 3rem;
+      }
+      .d-card {
+        background: #fff;
+        border-radius: var(--radius);
+        padding: 1.25rem 1.5rem;
+      }
+      .d-card h4 {
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        color: var(--text3);
+        margin-bottom: 12px;
+      }
+      .d-card ul {
+        list-style: none;
+      }
+      .d-card ul li {
+        font-size: 13px;
+        color: #444;
+        padding: 5px 0;
+        border-bottom: 0.5px solid #eee;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .d-card ul li:last-child {
+        border-bottom: none;
+      }
+      .d-card ul li::before {
+        content: "";
+        display: block;
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: var(--teal);
+        flex-shrink: 0;
+      }
+      .d-card.full {
+        grid-column: 1/-1;
+      }
+
+      /* SERVICES */
+
+      .svc-hero {
+        background: var(--teal-light);
+        text-align: center;
+        padding: 3rem 2rem;
+      }
+      .svc-hero h1 {
+        font-family: var(--font-display);
+        font-size: 1.8rem;
+        color: #fff;
+        letter-spacing: 2px;
+        margin-bottom: 6px;
+      }
+      .svc-hero p {
+        font-size: 14px;
+        color: rgba(255, 255, 255, 0.85);
+        font-style: italic;
+      }
+      .svc-intro {
+        padding: 2.5rem 2.5rem 1.5rem;
+        background: #fff;
+      }
+      .svc-intro p {
+        font-size: 14px;
+        color: var(--text2);
+        line-height: 1.7;
+        max-width: 600px;
+      }
+      .svc-block {
+        padding: 2rem 2.5rem;
+        border-top: 1px solid var(--border);
+        background: #fff;
+      }
+      .svc-block h2 {
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--text);
+        margin-bottom: 0.5rem;
+      }
+      .svc-block > p {
+        font-size: 14px;
+        color: var(--text2);
+        line-height: 1.7;
+        margin-bottom: 1.5rem;
+        max-width: 680px;
+      }
+      .feat-box {
+        background: #fff;
+        border-radius: var(--radius);
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        overflow: hidden;
+        border: 0.5px solid var(--border);
+      }
+      .feat-col {
+        padding: 1.25rem 1.5rem;
+      }
+      .feat-col:first-child {
+        border-right: 0.5px solid var(--border);
+      }
+      .feat-col h4 {
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        color: var(--text3);
+        margin-bottom: 12px;
+      }
+      .feat-col ul {
+        list-style: none;
+      }
+      .feat-col ul li {
+        font-size: 13px;
+        color: #444;
+        padding: 5px 0;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .feat-col ul li::before {
+        content: "";
+        display: block;
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: var(--teal);
+        flex-shrink: 0;
+      }
+      .pm-layout {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+        align-items: start;
+        margin-bottom: 12px;
+      }
+      .pm-img {
+        border-radius: var(--radius);
+        overflow: hidden;
+        height: 180px;
+        background: linear-gradient(135deg, #c8c8b0, #a8a888, #888868);
+      }
+      .pm-list ul {
+        list-style: none;
+      }
+      .pm-list ul li {
+        font-size: 13px;
+        color: #444;
+        padding: 6px 0;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        border-bottom: 0.5px solid #eee;
+      }
+      .pm-list ul li:last-child {
+        border-bottom: none;
+      }
+      .pm-list ul li::before {
+        content: "";
+        display: block;
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: var(--teal);
+        flex-shrink: 0;
+      }
+      .pm-sub {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+      .sub-img {
+        border-radius: var(--radius);
+        overflow: hidden;
+        height: 140px;
+      }
+      .sub-img.s1 {
+        background: linear-gradient(135deg, #b0c0c8, #909898, #707880);
+      }
+      .sub-img.s2 {
+        background: linear-gradient(135deg, #b8c0c8, #9098a8, #707888);
+      }
+      .three-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+      }
+      .rm-img {
+        border-radius: var(--radius);
+        overflow: hidden;
+        height: 150px;
+      }
+      .rm-img.b1 {
+        background: linear-gradient(135deg, #c8b8c0, #a898a0, #887880);
+      }
+      .rm-img.b2 {
+        background: linear-gradient(135deg, #c0b8c8, #a098a8, #807888);
+      }
+      .rm-img.b3 {
+        background: linear-gradient(135deg, #c8c8b0, #a8a888, #888860);
+      }
+      .rm-img.ba1 {
+        background: linear-gradient(135deg, #c0c8c8, #a0a8a8, #808888);
+      }
+      .rm-img.ba2 {
+        background: linear-gradient(135deg, #b0c0c8, #909898, #707880);
+      }
+      .rm-img.ba3 {
+        background: linear-gradient(135deg, #c8c0b0, #a8a098, #888070);
+      }
+      .process-sec {
+        background: var(--bg2);
+        padding: 3rem 2.5rem;
+        text-align: center;
+      }
+      .process-sec .sec-label {
+        text-align: center;
+        margin-bottom: 2rem;
+      }
+      .process-steps {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0;
+        flex-wrap: nowrap;
+      }
+      .p-step {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+        flex: 1;
+        max-width: 140px;
+      }
+      .p-circle {
+        width: 64px;
+        height: 64px;
+        border-radius: 50%;
+        border: 2px solid var(--teal);
+        background: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .p-circle svg {
+        width: 26px;
+        height: 26px;
+        stroke: var(--teal);
+        fill: none;
+        stroke-width: 1.5;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .p-lbl {
+        font-size: 13px;
+        color: #333;
+        font-weight: 500;
+      }
+      .p-arrow {
+        color: var(--teal);
+        font-size: 18px;
+        margin: 0 4px;
+        padding-bottom: 22px;
+        flex-shrink: 0;
+      }
+      .cta-bar {
+        background: var(--teal);
+        padding: 2.5rem;
+        text-align: center;
+      }
+      .cta-bar h3 {
+        color: #fff;
+        font-family: var(--font-display);
+        font-size: 1.2rem;
+        margin-bottom: 0.5rem;
+      }
+      .cta-bar p {
+        color: rgba(255, 255, 255, 0.85);
+        font-size: 13px;
+        margin-bottom: 1.25rem;
+      }
+      .cta-btn {
+        background: #fff;
+        color: var(--teal);
+        border: none;
+        padding: 10px 28px;
+        font-size: 13px;
+        font-weight: 600;
+        border-radius: var(--radius);
+      }
+      .cta-btn:hover {
+        background: #f0f0f0;
+      }
+
+      /* ABOUT  */
+
+      .about-hero {
+        background: var(--dark);
+        text-align: center;
+        padding: 3.5rem 2rem;
+      }
+      .about-hero h1 {
+        font-family: var(--font-display);
+        font-size: 1.8rem;
+        color: #fff;
+        letter-spacing: 2px;
+      }
+      .who-sec {
+        background: var(--teal-light);
+        padding: 3rem 2.5rem;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 3rem;
+        align-items: start;
+      }
+      .who-sec h2 {
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: #fff;
+        margin-bottom: 1rem;
+      }
+      .who-sec p {
+        font-size: 14px;
+        color: rgba(255, 255, 255, 0.9);
+        line-height: 1.8;
+      }
+      .who-sec .story-lbl {
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.6);
+        text-align: center;
+        margin-bottom: 1rem;
+      }
+      .values-sec {
+        background: var(--bg);
+        padding: 2.5rem;
+      }
+      .values-sec .sec-label {
+        text-align: center;
+        margin-bottom: 1.5rem;
+      }
+      .val-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+      }
+      .val-card {
+        background: #fff;
+        border-radius: var(--radius);
+        padding: 1.25rem 1.5rem;
+        border-left: 3px solid var(--teal);
+      }
+      .val-card h4 {
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--teal);
+        margin-bottom: 6px;
+      }
+      .val-card p {
+        font-size: 12px;
+        color: #666;
+        line-height: 1.6;
+      }
+      .eng-sec {
+        background: var(--teal-bg);
+        padding: 2.5rem;
+      }
+      .eng-sec .sec-label {
+        margin-bottom: 1.5rem;
+      }
+      .eng-card {
+        background: #fff;
+        border-radius: var(--radius-lg);
+        display: grid;
+        grid-template-columns: 200px 1fr;
+        overflow: hidden;
+        border: 0.5px solid var(--border);
+      }
+      .eng-photo {
+        background: linear-gradient(160deg, #8aa0b0, #607888, #405060);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        padding: 1.5rem;
+        min-height: 220px;
+      }
+      .eng-avatar {
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.2);
+        border: 2px solid rgba(255, 255, 255, 0.5);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .eng-avatar svg {
+        width: 40px;
+        height: 40px;
+        stroke: rgba(255, 255, 255, 0.8);
+        fill: none;
+        stroke-width: 1.2;
+      }
+      .eng-photo-lbl {
+        font-size: 11px;
+        color: rgba(255, 255, 255, 0.65);
+        text-align: center;
+      }
+      .eng-bio {
+        padding: 1.5rem;
+      }
+      .eng-bio h3 {
+        font-family: var(--font-display);
+        font-size: 1.2rem;
+        margin-bottom: 2px;
+      }
+      .eng-bio .role {
+        font-size: 11px;
+        color: var(--teal);
+        font-weight: 600;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        margin-bottom: 12px;
+      }
+      .eng-bio p {
+        font-size: 13px;
+        color: var(--text2);
+        line-height: 1.7;
+        margin-bottom: 10px;
+      }
+      .eng-tags {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .eng-tag {
+        background: rgba(74, 124, 111, 0.1);
+        color: #2e5c52;
+        font-size: 11px;
+        padding: 3px 10px;
+        border-radius: 20px;
+        font-weight: 500;
+      }
+      .team-sec {
+        background: var(--bg);
+        padding: 2.5rem;
+      }
+      .team-sec .sec-label {
+        margin-bottom: 1.5rem;
+      }
+      .team-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 16px;
+      }
+      .team-card {
+        background: #fff;
+        border-radius: var(--radius-lg);
+        overflow: hidden;
+        text-align: center;
+        border: 0.5px solid var(--border);
+      }
+      .team-ph {
+        height: 100px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .team-ph.t1 {
+        background: linear-gradient(135deg, #8a9ab0, #607080);
+      }
+      .team-ph.t2 {
+        background: linear-gradient(135deg, #9aaa90, #6a8060);
+      }
+      .team-ph.t3 {
+        background: linear-gradient(135deg, #aa9a90, #806860);
+      }
+      .team-ph.t4 {
+        background: linear-gradient(135deg, #9090aa, #606080);
+      }
+      .team-av {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.25);
+        border: 1.5px solid rgba(255, 255, 255, 0.5);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .team-av svg {
+        width: 24px;
+        height: 24px;
+        stroke: rgba(255, 255, 255, 0.85);
+        fill: none;
+        stroke-width: 1.2;
+      }
+      .team-info {
+        padding: 12px;
+      }
+      .team-info h4 {
+        font-size: 13px;
+        font-weight: 600;
+        margin-bottom: 2px;
+      }
+      .team-info span {
+        font-size: 11px;
+        color: var(--teal);
+        font-weight: 500;
+      }
+
+      /*  FOOTER  */
+
+      footer {
+        background: var(--footer);
+        padding: 2rem 2.5rem;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 2rem;
+      }
+      .ft {
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.6);
+        margin-bottom: 12px;
+      }
+      footer p {
+        font-size: 13px;
+        color: rgba(255, 255, 255, 0.85);
+        margin-bottom: 4px;
+      }
+      .si {
+        display: flex;
+        gap: 12px;
+        margin-top: 8px;
+      }
+      .si-btn {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        border: 1px solid rgba(255, 255, 255, 0.4);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .si-btn svg {
+        width: 14px;
+        height: 14px;
+        fill: rgba(255, 255, 255, 0.8);
+      }
+      .fc {
+        grid-column: 1/-1;
+        text-align: center;
+        font-size: 11px;
+        color: rgba(255, 255, 255, 0.45);
+        border-top: 1px solid rgba(255, 255, 255, 0.12);
+        padding-top: 1rem;
+      }
+
+      /* CHAT WIDGET */
+
+      .chat-fab {
+        position: fixed;
+        left: 20px;
+        top: 50%;
+        transform: translateY(-50%);
+        z-index: 1000;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+      }
+      .chat-window {
+        background: #fff;
+        border-radius: 12px;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.18);
+        width: 300px;
+        overflow: hidden;
+        display: none;
+        flex-direction: column;
+        border: 0.5px solid var(--border);
+        max-height: 440px;
+      }
+      .chat-window.open {
+        display: flex;
+      }
+      .chat-head {
+        background: var(--teal);
+        padding: 12px 16px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .chat-head-info {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .chat-av {
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.25);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+      }
+      .chat-av svg {
+        width: 18px;
+        height: 18px;
+        stroke: #fff;
+        fill: none;
+        stroke-width: 1.2;
+      }
+      .online-dot {
+        position: absolute;
+        bottom: 0;
+        right: 0;
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: #6dde9e;
+        border: 1.5px solid var(--teal);
+      }
+      .chat-name {
+        font-size: 13px;
+        font-weight: 600;
+        color: #fff;
+      }
+      .chat-status {
+        font-size: 11px;
+        color: rgba(255, 255, 255, 0.8);
+      }
+      .chat-x {
+        background: none;
+        border: none;
+        color: rgba(255, 255, 255, 0.8);
+        font-size: 20px;
+        line-height: 1;
+        padding: 0 2px;
+      }
+      .chat-x:hover {
+        color: #fff;
+      }
+      .chat-msgs {
+        flex: 1;
+        overflow-y: auto;
+        padding: 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        background: #f8f8f6;
+        min-height: 160px;
+        max-height: 220px;
+      }
+      .msg {
+        max-width: 82%;
+      }
+      .msg-bot {
+        align-self: flex-start;
+      }
+      .msg-user {
+        align-self: flex-end;
+      }
+      .msg-bub {
+        padding: 8px 12px;
+        border-radius: 12px;
+        font-size: 12px;
+        line-height: 1.5;
+      }
+      .msg-bot .msg-bub {
+        background: #fff;
+        color: #333;
+        border: 0.5px solid var(--border);
+        border-radius: 0 12px 12px 12px;
+      }
+      .msg-user .msg-bub {
+        background: var(--teal);
+        color: #fff;
+        border-radius: 12px 0 12px 12px;
+      }
+      .msg-time {
+        font-size: 10px;
+        color: #bbb;
+        margin-top: 3px;
+        padding: 0 4px;
+      }
+      .wa-prompt {
+        display: none;
+        padding: 10px 14px;
+        background: #f8f8f6;
+        border-top: 0.5px solid #eee;
+        text-align: center;
+      }
+      .wa-prompt p {
+        font-size: 11px;
+        color: #888;
+        margin-bottom: 8px;
+      }
+      .wa-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: #25d366;
+        color: #fff;
+        border: none;
+        padding: 8px 16px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 600;
+      }
+      .wa-btn:hover {
+        background: #1fb558;
+      }
+      .wa-btn svg {
+        width: 16px;
+        height: 16px;
+        fill: #fff;
+      }
+      .chat-input-row {
+        display: flex;
+        gap: 8px;
+        padding: 10px 12px;
+        border-top: 0.5px solid #eee;
+        background: #fff;
+      }
+      .chat-input {
+        flex: 1;
+        border: 0.5px solid var(--border);
+        border-radius: 20px;
+        padding: 7px 12px;
+        font-size: 12px;
+        outline: none;
+        font-family: var(--font);
+      }
+      .chat-input:focus {
+        border-color: var(--teal);
+      }
+      .chat-send {
+        background: var(--teal);
+        border: none;
+        border-radius: 50%;
+        width: 30px;
+        height: 30px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+      .chat-send:hover {
+        background: #3a6c5f;
+      }
+      .chat-send svg {
+        width: 13px;
+        height: 13px;
+        stroke: #fff;
+        fill: none;
+        stroke-width: 2;
+      }
+      .chat-toggle {
+        width: 52px;
+        height: 52px;
+        border-radius: 50%;
+        background: var(--teal);
+        border: none;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 4px 16px rgba(74, 124, 111, 0.45);
+        position: relative;
+      }
+      .chat-toggle:hover {
+        background: #3a6c5f;
+      }
+      .chat-toggle svg {
+        width: 24px;
+        height: 24px;
+        stroke: #fff;
+        fill: none;
+        stroke-width: 1.5;
+      }
+      .chat-notif {
+        position: absolute;
+        top: 1px;
+        right: 1px;
+        width: 11px;
+        height: 11px;
+        background: #e33;
+        border-radius: 50%;
+        border: 2px solid #fff;
+        display: none;
+      }
+
+      /*  WEB RESPONSE */
+
+      @media (max-width: 900px) {
+        .fp-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+        .svc-grid {
+          grid-template-columns: 1fr;
+        }
+        .section-stats {
+          grid-template-columns: repeat(3, 1fr);
+        }
+        .proj-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+        .gallery-thumbs {
+          grid-template-columns: repeat(3, 1fr);
+        }
+        .team-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .val-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+      @media (max-width: 680px) {
+        nav {
+          padding: 0 1.25rem;
+        }
+        .nav-links {
+          display: none;
+        }
+        .hamburger {
+          display: flex;
+        }
+        .hero-content {
+          padding: 3rem 1.5rem;
+        }
+        .hero-content h1 {
+          font-size: 1.9rem;
+        }
+        .section-fp,
+        .proj-header,
+        .svc-intro,
+        .svc-block,
+        .eng-sec,
+        .team-sec,
+        .values-sec,
+        .who-sec,
+        .process-sec,
+        .cta-bar {
+          padding-left: 1.25rem;
+          padding-right: 1.25rem;
+        }
+        .fp-grid {
+          grid-template-columns: 1fr;
+        }
+        .svc-grid {
+          grid-template-columns: 1fr;
+        }
+        .section-stats {
+          grid-template-columns: 1fr;
+        }
+        .stat-item {
+          border-right: none;
+          border-bottom: 1px solid #ccc;
+        }
+        .stat-item:last-child {
+          border-bottom: none;
+        }
+        .proj-grid {
+          grid-template-columns: 1fr;
+          padding-left: 1.25rem;
+          padding-right: 1.25rem;
+        }
+        .gallery-thumbs {
+          grid-template-columns: repeat(3, 1fr);
+        }
+        .detail-cards {
+          grid-template-columns: 1fr;
+          padding-left: 1.25rem;
+          padding-right: 1.25rem;
+        }
+        .gallery-section {
+          padding-left: 1.25rem;
+          padding-right: 1.25rem;
+        }
+        .detail-hero,
+        .detail-back {
+          padding-left: 1.25rem;
+          padding-right: 1.25rem;
+        }
+        .feat-box {
+          grid-template-columns: 1fr;
+        }
+        .feat-col:first-child {
+          border-right: none;
+          border-bottom: 0.5px solid var(--border);
+        }
+        .pm-layout {
+          grid-template-columns: 1fr;
+        }
+        .three-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+        .process-steps {
+          gap: 0;
+          overflow-x: auto;
+        }
+        .who-sec {
+          grid-template-columns: 1fr;
+          gap: 1.5rem;
+        }
+        .eng-card {
+          grid-template-columns: 1fr;
+        }
+        .eng-photo {
+          min-height: 140px;
+        }
+        .team-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .val-grid {
+          grid-template-columns: 1fr;
+        }
+        footer {
+          grid-template-columns: 1fr;
+        }
+        .chat-window {
+          width: 260px;
+        }
+        .chat-fab {
+          left: 12px;
+        }
+      }
+      @media (max-width: 400px) {
+        .three-grid {
+          grid-template-columns: 1fr;
+        }
+        .pm-sub {
+          grid-template-columns: 1fr;
+        }
+        .gallery-thumbs {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- NAV -->
+    <nav>
+      <div class="nav-logo" onclick="goTo('home')" style="cursor: pointer;">
+        <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M14 4L3 13h3v11h6v-7h4v7h6V13h3L14 4z" stroke="white" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+        </svg>
+          MsTR CIVIL WORKS
+      </div>
+      <div class="nav-links">
+        <a href="#" class="active" data-page="home">Home</a>
+        <a href="#" data-page="projects">Projects</a>
+        <a href="#" data-page="services">Services</a>
+        <a href="#" data-page="about">About Us</a>
+      </div>
+      <button class="hamburger" id="ham" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#" data-page="home" class="active">Home</a>
+      <a href="#" data-page="projects">Projects</a>
+      <a href="#" data-page="services">Services</a>
+      <a href="#" data-page="about">About Us</a>
+    </div>
+
+    <!--  HOME PAGE -->
+    <div class="page" id="page-home">
+      <div
+        class="hero"
+        style="
+          background-image: url(&quot;assets/images/hero/hero-bd.jpg&quot;);
+        "
+      >
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+          <h1>Building Homes,<br />Crafting Dreams</h1>
+          <p>Quality construction with precision &amp; care</p>
+          <button class="btn-hero" onclick="goTo('projects')">
+            View Projects
+          </button>
+        </div>
+      </div>
+
+      <section class="section-fp">
+        <div class="sec-label">Featured Projects</div>
+        <div class="fp-grid">
+          <div class="fp-card" onclick="openProject(1)">
+            <div
+              class="fp-img"
+              style="
+                background-image: url(assets/images/projects/project-1/front.jpg);
+              "
+            ></div>
+            <div class="fp-body">
+              <h3>Modern Home</h3>
+              <p class="specs">5 Beds · 2 Baths · 2,300 sq ft</p>
+              <span class="vl">View Project</span>
+            </div>
+          </div>
+          <div class="fp-card" onclick="openProject(2)">
+            <div
+              class="fp-img v2"
+              style="
+                background-image: url(assets/images/projects/project-2/front.jpg);
+              "
+            ></div>
+            <div class="fp-body">
+              <h3>5 Bedroom Bungalow</h3>
+              <p class="specs">4 Beds · 3 Baths · 2,900 sq ft</p>
+              <span class="vl">View Project</span>
+            </div>
+          </div>
+          <div class="fp-card" onclick="openProject(3)">
+            <div
+              class="fp-img v3"
+              style="
+                background-image: url(assets/images/projects/project-3/front.jpg);
+              "
+            ></div>
+            <div class="fp-body">
+              <h3>Craftsman Style House</h3>
+              <p class="specs">5 Beds · 4.5 Baths · 3,300 sq ft</p>
+              <span class="vl">View Project</span>
+            </div>
+          </div>
+        </div>
+        <button class="btn-outline" onclick="goTo('projects')">
+          View All Projects
+        </button>
+      </section>
+
+      <section class="section-svc">
+        <div class="sec-label">Our Services</div>
+        <div class="svc-grid">
+          <div class="svc-card">
+            <svg viewBox="0 0 36 36" fill="none">
+              <rect
+                x="4"
+                y="8"
+                width="28"
+                height="22"
+                rx="2"
+                stroke="white"
+                stroke-width="1.5"
+              />
+              <path
+                d="M4 14h28M10 20h6M10 24h10"
+                stroke="white"
+                stroke-width="1.5"
+                stroke-linecap="round"
+              />
+            </svg>
+            <h3>General Contracting</h3>
+            <p>Comprehensive construction oversight from start to finish.</p>
+          </div>
+          <div class="svc-card">
+            <svg viewBox="0 0 36 36" fill="none">
+              <rect
+                x="6"
+                y="4"
+                width="24"
+                height="28"
+                rx="2"
+                stroke="white"
+                stroke-width="1.5"
+              />
+              <path
+                d="M11 12h14M11 17h14M11 22h8"
+                stroke="white"
+                stroke-width="1.5"
+                stroke-linecap="round"
+              />
+            </svg>
+            <h3>Project Management</h3>
+            <p>Efficient scheduling and resource coordination.</p>
+          </div>
+          <div class="svc-card">
+            <svg viewBox="0 0 36 36" fill="none">
+              <path
+                d="M6 30V16L18 6L30 16V30H6Z"
+                stroke="white"
+                stroke-width="1.5"
+                stroke-linejoin="round"
+              />
+              <rect
+                x="14"
+                y="20"
+                width="8"
+                height="10"
+                stroke="white"
+                stroke-width="1.2"
+              />
+            </svg>
+            <h3>Building &amp; Design</h3>
+            <p>Custom home design &amp; construction planning.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-why">
+        <div class="sec-label">Why Choose Us</div>
+
+        <div class="why-grid">
+          <div class="why-card">
+            <h3>Quality</h3>
+            <p>Built to last.</p>
+          </div>
+
+          <div class="why-card">
+            <h3>Reliability</h3>
+            <p>Delivered on schedule.</p>
+          </div>
+
+          <div class="why-card">
+            <h3>Experience</h3>
+            <p>100+ completed projects.</p>
+          </div>
+
+          <div class="why-card">
+            <h3>Transparency</h3>
+            <p>Clear communication.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-process">
+        <div class="sec-label">Our Process</div>
+
+        <div class="process-strip">
+          <div class="process-step">
+            <span>01</span>
+            <h4>Consultation</h4>
+          </div>
+
+          <div class="process-step">
+            <span>02</span>
+            <h4>Planning</h4>
+          </div>
+
+          <div class="process-step">
+            <span>03</span>
+            <h4>Construction</h4>
+          </div>
+
+          <div class="process-step">
+            <span>04</span>
+            <h4>Handover</h4>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-showcase">
+        <div
+          class="showcase-banner"
+          data-image="assets/images/showcase/featured-project.jpg"
+        >
+          <div class="showcase-overlay">
+            <h2>Building Excellence</h2>
+            <p>One project at a time.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-cta">
+        <h2>Ready To Build?</h2>
+
+        <p>Talk to our team about your next project.</p>
+
+        <button class="btn-hero" onclick="openChat()">Contact Us</button>
+      </section>
+
+      <section class="section-stats">
+        <div class="stat-item">
+          <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+            <path
+              d="M5 36V18L20 6L35 18V36H5Z"
+              stroke="#4A7C6F"
+              stroke-width="1.5"
+            />
+            <rect
+              x="14"
+              y="24"
+              width="12"
+              height="12"
+              stroke="#4A7C6F"
+              stroke-width="1.2"
+            />
+          </svg>
+          <div>
+            <div class="stat-num">100+</div>
+            <div class="stat-lbl">Projects Completed</div>
+          </div>
+        </div>
+        <div class="stat-item">
+          <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+            <circle
+              cx="20"
+              cy="20"
+              r="14"
+              stroke="#4A7C6F"
+              stroke-width="1.5"
+            />
+            <path
+              d="M20 12v8l5 4"
+              stroke="#4A7C6F"
+              stroke-width="1.5"
+              stroke-linecap="round"
+            />
+          </svg>
+          <div>
+            <div class="stat-num">10+</div>
+            <div class="stat-lbl">Years in Business</div>
+          </div>
+        </div>
+        <div class="stat-item">
+          <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+            <circle
+              cx="20"
+              cy="20"
+              r="14"
+              stroke="#4A7C6F"
+              stroke-width="1.5"
+            />
+            <path
+              d="M14 20c0-3.3 2.7-6 6-6s6 2.7 6 6M13 27c1.5-2 3.8-3 7-3s5.5 1 7 3"
+              stroke="#4A7C6F"
+              stroke-width="1.5"
+              stroke-linecap="round"
+            />
+          </svg>
+          <div>
+            <div class="stat-num">200+</div>
+            <div class="stat-lbl">Satisfied Clients</div>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        <div>
+          <div class="ft">Contacts</div>
+          <p>Email: example@gmail.com</p>
+          <p>Whatsapp: +254793017756</p>
+          <p>Tel: +254793017756</p>
+        </div>
+        <div>
+          <div class="ft">Socials</div>
+          <div class="si">
+            <div class="si-btn">
+              <svg viewBox="0 0 24 24">
+                <path
+                  d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"
+                />
+              </svg>
+            </div>
+            <div class="si-btn">
+              <svg viewBox="0 0 24 24">
+                <path
+                  d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"
+                />
+              </svg>
+            </div>
+            <div class="si-btn">
+              <svg viewBox="0 0 24 24">
+                <rect
+                  x="2"
+                  y="2"
+                  width="20"
+                  height="20"
+                  rx="5"
+                  fill="none"
+                  stroke="rgba(255,255,255,.8)"
+                  stroke-width="1.5"
+                />
+                <circle
+                  cx="12"
+                  cy="12"
+                  r="4"
+                  fill="none"
+                  stroke="rgba(255,255,255,.8)"
+                  stroke-width="1.5"
+                />
+              </svg>
+            </div>
+            <div class="si-btn">
+              <svg viewBox="0 0 24 24">
+                <path
+                  d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 0 0-1.95 1.96A29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58A2.78 2.78 0 0 0 3.41 19.6C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.95A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"
+                />
+                <polygon
+                  points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02"
+                  fill="rgba(46,74,68,.9)"
+                />
+              </svg>
+            </div>
+          </div>
+        </div>
+        <div class="fc">All rights reserved &copy; @MasterRoshi</div>
+      </footer>
+    </div>
+
+    <!-- PROJECTS PAGE -->
+    <div class="page" id="page-projects">
+      <div id="projects-list">
+        <div class="proj-header">
+          <h1>Our Recent Builds</h1>
+          <p>
+            We take pride in delivering high quality residential and commercial
+            projects built with precision, efficiency and attention to detail.
+          </p>
+        </div>
+
+        <section>
+          <h1 class="psec-lbl">Residential and Commercial Projects</h1>
+
+          <div class="proj-grid" id="resident-grid"></div>
+        </section>
+
+        <section>
+          <h1 class="psec-lbl">Civil Works Projects</h1>
+
+          <div class="proj-grid" id="civil-grid"></div>
+        </section>
+      </div>
+
+      <div id="project-detail" style="display: none"></div>
+      <div id="project-features" style="display: none"></div>
+      <footer>
+        <div>
+          <div class="ft">Contacts</div>
+          <p>Email: example@gmail.com</p>
+          <p>Whatsapp: +254793017756</p>
+          <p>Tel: +254793017756</p>
+        </div>
+        <div>
+          <div class="ft">Socials</div>
+          <div class="si">
+            <div class="si-btn">
+              <svg viewBox="0 0 24 24">
+                <path
+                  d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"
+                />
+              </svg>
+            </div>
+            <div class="si-btn">
+              <svg viewBox="0 0 24 24">
+                <path
+                  d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"
+                />
+              </svg>
+            </div>
+            <div class="si-btn">
+              <svg viewBox="0 0 24 24">
+                <rect
+                  x="2"
+                  y="2"
+                  width="20"
+                  height="20"
+                  rx="5"
+                  fill="none"
+                  stroke="rgba(255,255,255,.8)"
+                  stroke-width="1.5"
+                />
+                <circle
+                  cx="12"
+                  cy="12"
+                  r="4"
+                  fill="none"
+                  stroke="rgba(255,255,255,.8)"
+                  stroke-width="1.5"
+                />
+              </svg>
+            </div>
+            <div class="si-btn">
+              <svg viewBox="0 0 24 24">
+                <path
+                  d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 0 0-1.95 1.96A29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58A2.78 2.78 0 0 0 3.41 19.6C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.95A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"
+                />
+                <polygon
+                  points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02"
+                  fill="rgba(46,74,68,.9)"
+                />
+              </svg>
+            </div>
+          </div>
+        </div>
+        <div class="fc">All rights reserved &copy; @MasterRoshi</div>
+      </footer>
+    </div>
+
+    <!-- SERVICES PAGE -->
+
+    <div class="page" id="page-services">
+      <div class="svc-hero">
+        <h1>Services</h1>
+        <p>What We Offer</p>
+      </div>
+      <div class="svc-intro">
+        <div class="sec-label">Our Services</div>
+        <p>
+          We provide end-to-end construction solutions designed to deliver
+          reliability, efficiency, and nothing less than our best.
+        </p>
+      </div>
+
+      <div class="svc-block">
+        <h2>General Contracting</h2>
+        <p>
+          We oversee contractors and tradespeople from first consultation to
+          handover, managing timelines, budgets and compliance so every build
+          runs smoothly
+        </p>
+        <div class="feat-box">
+          <div class="feat-col">
+            <h4>Project Details</h4>
+            <ul>
+              <li>General Contracting</li>
+              <li>Building and Construction</li>
+              <li>Interior and Exterior Design</li>
+              <li>Architectural Drawings</li>
+            </ul>
+          </div>
+          <div class="feat-col">
+            <h4>Why Choose Us</h4>
+            <ul>
+              <li>Transparent Pricing</li>
+              <li>Experienced Team</li>
+              <li>On-Time Delivery</li>
+              <li>Quality Materials</li>
+              <li>Regular Progress Updates</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="svc-block">
+        <h2>Building and General Construction</h2>
+        <p>
+          We design and build rooms that are personal sanctuaries balancing
+          comfort, storage, and style. From master suites to children's rooms,
+          every space is tailored.
+        </p>
+        <div class="three-grid">
+          <div class="rm-img b1">
+            <img src="assets/images/services/building/img-1.jpg" alt="">
+          </div>
+          <div class="rm-img b2">
+            <img src="assets/images/services/building/img-2.jpg" alt="">
+          </div>
+          <div class="rm-img b3">
+            <img src="assets/images/services/building/img-3.jpg" alt="">
+          </div>
+        </div>
+      </div>
+
+      <div class="svc-block">
+        <h2>Interior and Exterior Design</h2>
+        <p>
+          Our design team transforms residential and commercial spaces through
+          creative planning, modern design solutions, and quality finishes. We
+          work closely with clients to deliver practical environments that suit
+          their lifestyle, needs, and budget
+        </p>
+        <div class="pm-layout">
+          <div class="pm-img">
+            <img src="assets/images/services/interior/img-1.jpg" alt="">
+          </div>
+          <div class="pm-list">
+            <ul>
+              <li>Quartz countertops</li>
+              <li>Custom Cabinetry</li>
+              <li>Feature Walls</li>
+              <li>Luxury flooring</li>
+              <li>Cladding</li>
+              <li>Outdoor living expansions</li>
+            </ul>
+          </div>
+        </div>
+        <div class="pm-sub">
+          <div class="sub-img s1">
+            <img src="assets/images/services/interior/img-2.jpg" alt="">
+          </div>
+          <div class="sub-img s2">
+            <img src="assets/images/services/interior/img-3.jpg" alt="">
+          </div>
+        </div>
+      </div>
+
+      <div class="svc-block">
+        <h2>Architectural Drawings</h2>
+        <p>
+          Every successful project begins with a well crafted plan. We create
+          comprehensive architectural drawings that translate your vision into
+          practical buildable designs ensuring a smooth transition from concept
+          to construction.
+        </p>
+        <div class="three-grid">
+          <div class="rm-img ba1">
+            <img src="assets/images/services/architectural/img-1.jpg" alt="">
+          </div>
+          <div class="rm-img ba2">
+            <img src="assets/images/services/architectural/img-2.jpg" alt="">
+          </div>
+          <div class="rm-img ba3">
+            <img src="assets/images/services/architectural/img-3.jpg" alt="">
+          </div>
+        </div>
+      </div>
+
+      <div class="process-sec">
+        <div class="sec-label">Our Process</div>
+        <div class="process-steps">
+          <div class="p-step">
+            <div class="p-circle">
+              <svg viewBox="0 0 26 26">
+                <path
+                  d="M13 3C7.5 3 3 7.5 3 13s4.5 10 10 10 10-4.5 10-10S18.5 3 13 3z"
+                />
+                <path d="M9 13s1 2 4 2 4-2 4-2M9.5 10h.5M16 10h.5" />
+              </svg>
+            </div>
+            <span class="p-lbl">Consultation</span>
+          </div>
+          <div class="p-arrow">→</div>
+          <div class="p-step">
+            <div class="p-circle">
+              <svg viewBox="0 0 26 26">
+                <rect x="4" y="3" width="18" height="20" rx="2" />
+                <path d="M8 8h10M8 12h10M8 16h6" />
+              </svg>
+            </div>
+            <span class="p-lbl">Planning</span>
+          </div>
+          <div class="p-arrow">→</div>
+          <div class="p-step">
+            <div class="p-circle">
+              <svg viewBox="0 0 26 26">
+                <path d="M4 22V12l9-7 9 7v10H4z" />
+                <rect x="9" y="15" width="8" height="7" />
+              </svg>
+            </div>
+            <span class="p-lbl">Construction</span>
+          </div>
+          <div class="p-arrow">→</div>
+          <div class="p-step">
+            <div class="p-circle">
+              <svg viewBox="0 0 26 26">
+                <rect x="3" y="5" width="20" height="16" rx="2" />
+                <path d="M3 9l10 7 10-7" />
+              </svg>
+            </div>
+            <span class="p-lbl">Handover</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="cta-bar">
+        <h3>Ready to Start Your Build?</h3>
+        <p>Let's talk about your project no obligation, just a conversation.</p>
+        <button class="cta-btn" onclick="openChat()">Get in Touch</button>
+      </div>
+
+      <footer>
+        <div>
+          <div class="ft">Contacts</div>
+          <p>Email: example@gmail.com</p>
+          <p>Whatsapp: +254793017756</p>
+          <p>Tel: +254793017756</p>
+        </div>
+        <div>
+          <div class="ft">Socials</div>
+          <div class="si">
+            <div class="si-btn">
+              <svg viewBox="0 0 24 24">
+                <path
+                  d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"
+                />
+              </svg>
+            </div>
+            <div class="si-btn">
+              <svg viewBox="0 0 24 24">
+                <path
+                  d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"
+                />
+              </svg>
+            </div>
+            <div class="si-btn">
+              <svg viewBox="0 0 24 24">
+                <rect
+                  x="2"
+                  y="2"
+                  width="20"
+                  height="20"
+                  rx="5"
+                  fill="none"
+                  stroke="rgba(255,255,255,.8)"
+                  stroke-width="1.5"
+                />
+                <circle
+                  cx="12"
+                  cy="12"
+                  r="4"
+                  fill="none"
+                  stroke="rgba(255,255,255,.8)"
+                  stroke-width="1.5"
+                />
+              </svg>
+            </div>
+            <div class="si-btn">
+              <svg viewBox="0 0 24 24">
+                <path
+                  d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 0 0-1.95 1.96A29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58A2.78 2.78 0 0 0 3.41 19.6C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.95A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"
+                />
+                <polygon
+                  points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02"
+                  fill="rgba(46,74,68,.9)"
+                />
+              </svg>
+            </div>
+          </div>
+        </div>
+        <div class="fc">All rights reserved &copy; @MasterRoshi</div>
+      </footer>
+    </div>
+
+    <!--  ABOUT PAGE -->
+
+    <div class="page" id="page-about">
+      <div class="about-hero"><h1>About Us</h1></div>
+
+      <div class="who-sec">
+        <div>
+          <h2>Who Are We?</h2>
+          <p>
+            We are a construction company committed to delivering well planned,
+            high quality building solutions across a range of project types. Our
+            work is guided by a focus on clear communication, practical design,
+            and reliable execution. From early planning through to project
+            completion, we provide efficient, dependable results that meet both
+            technical requirements and client expectations.
+          </p>
+        </div>
+        <div>
+          <div class="story-lbl">
+            <h2>Our Story</h2>
+          </div>
+          <p>
+            Our company was established with the aim of providing reliable
+            construction services built on careful planning and practical
+            execution. From our early projects, we focused on delivering work
+            that meets clear standards of quality, safety, and efficiency. Over
+            time, this approach has allowed us to grow steadily, take on more
+            complex projects, and build lasting relationships with clients and
+            project partners.
+          </p>
+        </div>
+      </div>
+
+      <div class="values-sec">
+        <div class="sec-label">What Drives Us</div>
+        <div class="val-grid">
+          <div class="val-card">
+            <h4>Precision</h4>
+            <p>
+              Every measurement, material, and milestone is handled with
+              exactness. We don't cut corners we build them properly.
+            </p>
+          </div>
+          <div class="val-card">
+            <h4>Transparency</h4>
+            <p>
+              Clients are kept informed at every stage. No surprises on budget,
+              timeline, or scope just clear, honest communication.
+            </p>
+          </div>
+          <div class="val-card">
+            <h4>Durability</h4>
+            <p>
+              We build to last. Material selection and construction methods are
+              chosen for long-term performance, not just cost efficiency.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="eng-sec">
+        <div class="sec-label">Meet the Lead Engineer</div>
+        <div class="eng-card">
+          <div
+            class="eng-photo"
+            data-image="assets/images/team/lead-engineer.jpg"
+          >
+            <div class="eng-avatar">
+              <svg viewBox="0 0 40 40" fill="none">
+                <circle cx="20" cy="14" r="7" stroke-width="1.5" />
+                <path
+                  d="M6 36c0-7.7 6.3-14 14-14s14 6.3 14 14"
+                  stroke-width="1.5"
+                />
+              </svg>
+            </div>
+            <div class="eng-photo-lbl">Photo goes here</div>
+          </div>
+          <div class="eng-bio">
+            <h3>Eng. Name</h3>
+            <div class="role">Lead Engineer &amp; Founder</div>
+            <p>
+              A licensed civil engineer with over 10 years of experience across
+              residential, commercial, and mixed-use developments. Founded the
+              company with a commitment to practical design and honest client
+              relationships.
+            </p>
+            <p>
+              Has personally overseen 100+ completed builds across the region,
+              with expertise in modern construction methods, project scheduling,
+              and on-site problem solving. Believes good construction starts
+              with listening.
+            </p>
+            <div class="eng-tags">
+              <span class="eng-tag">B.Eng Civil</span>
+              <span class="eng-tag">10+ Years</span>
+              <span class="eng-tag">100+ Builds</span>
+              <span class="eng-tag">Licensed Contractor</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="team-sec">
+        <div class="sec-label">Our Team</div>
+        <div class="team-grid">
+          <div class="team-card" data-image="assets/images/team/member-1.jpg">
+            <div class="team-ph t1">
+              <div class="team-av">
+                <svg viewBox="0 0 40 40" fill="none">
+                  <circle cx="20" cy="14" r="7" stroke-width="1.2" />
+                  <path
+                    d="M6 36c0-7.7 6.3-14 14-14s14 6.3 14 14"
+                    stroke-width="1.2"
+                  />
+                </svg>
+              </div>
+            </div>
+            <div class="team-info">
+              <h4>Team Member</h4>
+              <span>Site Manager</span>
+            </div>
+          </div>
+          <div class="team-card" data-image="assets/images/team/member-2.jpg">
+            <div class="team-ph t2">
+              <div class="team-av">
+                <svg viewBox="0 0 40 40" fill="none">
+                  <circle cx="20" cy="14" r="7" stroke-width="1.2" />
+                  <path
+                    d="M6 36c0-7.7 6.3-14 14-14s14 6.3 14 14"
+                    stroke-width="1.2"
+                  />
+                </svg>
+              </div>
+            </div>
+            <div class="team-info">
+              <h4>Team Member</h4>
+              <span>Architect &amp; Designer</span>
+            </div>
+          </div>
+          <div class="team-card" data-image="assets/images/team/member-3.jpg">
+            <div class="team-ph t3">
+              <div class="team-av">
+                <svg viewBox="0 0 40 40" fill="none">
+                  <circle cx="20" cy="14" r="7" stroke-width="1.2" />
+                  <path
+                    d="M6 36c0-7.7 6.3-14 14-14s14 6.3 14 14"
+                    stroke-width="1.2"
+                  />
+                </svg>
+              </div>
+            </div>
+            <div class="team-info">
+              <h4>Team Member</h4>
+              <span>Project Coordinator</span>
+            </div>
+          </div>
+          <div class="team-card" data-image="assets/images/team/member-4.jpg">
+            <div class="team-ph t4">
+              <div class="team-av">
+                <svg viewBox="0 0 40 40" fill="none">
+                  <circle cx="20" cy="14" r="7" stroke-width="1.2" />
+                  <path
+                    d="M6 36c0-7.7 6.3-14 14-14s14 6.3 14 14"
+                    stroke-width="1.2"
+                  />
+                </svg>
+              </div>
+            </div>
+            <div class="team-info">
+              <h4>Team Member</h4>
+              <span>Quantity Surveyor</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer>
+        <div>
+          <div class="ft">Contacts</div>
+          <p>Email: example@gmail.com</p>
+          <p>Whatsapp: +254793017756</p>
+          <p>Tel: +254793017756</p>
+        </div>
+        <div>
+          <div class="ft">Socials</div>
+          <div class="si">
+            <div class="si-btn">
+              <svg viewBox="0 0 24 24">
+                <path
+                  d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"
+                />
+              </svg>
+            </div>
+            <div class="si-btn">
+              <svg viewBox="0 0 24 24">
+                <path
+                  d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"
+                />
+              </svg>
+            </div>
+            <div class="si-btn">
+              <svg viewBox="0 0 24 24">
+                <rect
+                  x="2"
+                  y="2"
+                  width="20"
+                  height="20"
+                  rx="5"
+                  fill="none"
+                  stroke="rgba(255,255,255,.8)"
+                  stroke-width="1.5"
+                />
+                <circle
+                  cx="12"
+                  cy="12"
+                  r="4"
+                  fill="none"
+                  stroke="rgba(255,255,255,.8)"
+                  stroke-width="1.5"
+                />
+              </svg>
+            </div>
+            <div class="si-btn">
+              <svg viewBox="0 0 24 24">
+                <path
+                  d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 0 0-1.95 1.96A29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58A2.78 2.78 0 0 0 3.41 19.6C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.95A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"
+                />
+                <polygon
+                  points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02"
+                  fill="rgba(46,74,68,.9)"
+                />
+              </svg>
+            </div>
+          </div>
+        </div>
+        <div class="fc">All rights reserved &copy; @MasterRoshi</div>
+      </footer>
+    </div>
+
+    <!-- CHAT WIDGET -->
+
+    <div class="chat-fab" id="chatFab">
+      <div class="chat-window" id="chatWindow">
+        <div class="chat-head">
+          <div class="chat-head-info">
+            <div class="chat-av">
+              <svg viewBox="0 0 40 40" fill="none">
+                <circle cx="20" cy="14" r="7" stroke-width="1.2" />
+                <path
+                  d="M6 36c0-7.7 6.3-14 14-14s14 6.3 14 14"
+                  stroke-width="1.2"
+                />
+              </svg>
+              <div class="online-dot"></div>
+            </div>
+            <div>
+              <div class="chat-name">Engineer Name</div>
+              <div class="chat-status">● Online now</div>
+            </div>
+          </div>
+          <button class="chat-x" onclick="toggleChat()">×</button>
+        </div>
+        <div class="chat-msgs" id="chatMsgs"></div>
+        <div class="wa-prompt" id="waPrompt">
+          <p>Continue the conversation on WhatsApp for faster replies</p>
+          <button class="wa-btn" onclick="openWA()">
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"
+              />
+              <path
+                d="M11.5 2C6.262 2 2 6.262 2 11.5c0 1.86.513 3.601 1.407 5.083L2 22l5.563-1.38A9.456 9.456 0 0 0 11.5 21C16.738 21 21 16.738 21 11.5S16.738 2 11.5 2z"
+                fill="none"
+                stroke="#fff"
+                stroke-width="1.5"
+              />
+            </svg>
+            Continue on WhatsApp
+          </button>
+        </div>
+        <div class="chat-input-row">
+          <input
+            class="chat-input"
+            id="chatInput"
+            type="text"
+            placeholder="Type your message..."
+            onkeydown="if (event.key === 'Enter') sendMsg();"
+          />
+          <button class="chat-send" onclick="sendMsg()">
+            <svg viewBox="0 0 24 24">
+              <line x1="22" y1="2" x2="11" y2="13" />
+              <polygon points="22 2 15 22 11 13 2 9 22 2" />
+            </svg>
+          </button>
+        </div>
+      </div>
+      <button class="chat-toggle" id="chatToggle" onclick="toggleChat()">
+        <svg viewBox="0 0 24 24">
+          <path
+            d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"
+          />
+        </svg>
+        <div class="chat-notif" id="chatNotif"></div>
+      </button>
+    </div>
+    <script>
+
+      // PROJECTS DATA
+
+      const projects = [
+        {
+          id: 1,
+          type: "residential",
+          title: "Modern Home Build",
+          specs: "3 Beds · 2 Baths · 2,200 sq ft",
+          desc: "A sleek single-storey modern home featuring open-plan living, floor-to-ceiling windows, and clean architectural lines. Designed for natural light and seamless indoor-outdoor flow.",
+          tags: ["Residential", "Single Storey", "Modern"],
+          features: [
+            "Open-plan living area",
+            "Floor-to-ceiling windows",
+            "Double garage",
+            "Covered outdoor deck",
+            "Solar-ready roof",
+          ],
+          interior: [
+            "Quartz countertop kitchen",
+            "Underfloor heating",
+            "Built-in wardrobes",
+            "Ensuite master bath",
+            "Home office nook",
+          ],
+          landscape:
+            "Manicured front lawn with native drought-resistant plants, stone pathway to entrance, and a private rear garden with patio.",
+          image: "assets/images/projects/project-1/front.jpg",
+        },
+
+        {
+          id: 2,
+          type: "residential",
+          title: "Craftsman Style House",
+          specs: "4 Beds · 3 Baths · 2,800 sq ft",
+          desc: "A timeless craftsman home blending classic timber detailing with modern comfort.",
+          tags: ["Residential", "Two Storey", "Craftsman"],
+          features: [
+            "Wide wraparound porch",
+            "Stone column accents",
+            "Exposed timber trusses",
+            "3-car garage",
+            "Mudroom entry",
+          ],
+          interior: [
+            "Hardwood oak floors",
+            "Stone fireplace",
+            "Vaulted ceilings",
+            "Farmhouse kitchen sink",
+            "Walk-in pantry",
+          ],
+          landscape:
+            "Lush hedged borders, mature shade trees and a rear deck overlooking a landscaped lawn.",
+          image: "assets/images/projects/project-2/front.jpg",
+        },
+
+        {
+          id: 3,
+          type: "residential",
+          title: "Traditional Family Home",
+          specs: "6 Beds · 3 Baths · 1,440 sq ft",
+          desc: "Spacious traditional family home built for multi-generational living.",
+          tags: ["Residential", "Family", "Traditional"],
+          features: [
+            "6 generous bedrooms",
+            "Dual living rooms",
+            "Enclosed backyard",
+            "Large laundry room",
+            "Storage basement",
+          ],
+          interior: [
+            "Tiled entry foyer",
+            "Formal dining room",
+            "Built-in bookshelves",
+            "Kids playroom",
+            "Guest suite",
+          ],
+          landscape:
+            "Fully fenced yard with established garden beds and shaded pergola.",
+          image: "assets/images/projects/project-3/front.jpg",
+        },
+
+        {
+          id: 4,
+          type: "residential",
+          title: "Luxury Hilltop Residence",
+          specs: "5 Beds · 5 Baths · 4,200 sq ft",
+          desc: "An elevated luxury residence commanding panoramic views.",
+          tags: ["Luxury", "Hilltop", "Bespoke"],
+          features: [
+            "Infinity-edge pool",
+            "360° hilltop views",
+            "Home theatre",
+            "6-car motor court",
+            "Smart home system",
+          ],
+          interior: [
+            "Italian marble floors",
+            "Chef kitchen",
+            "Wine cellar",
+            "Steam room & sauna",
+            "Skylight corridors",
+          ],
+          landscape:
+            "Terraced gardens with indigenous planting and illuminated pathways.",
+          image: "assets/images/projects/project-4/front.jpg",
+        },
+
+        {
+          id: 5,
+          type: "residential",
+          title: "Ranch Style Residence",
+          specs: "5 Beds · 5 Baths · 4,800 sq ft",
+          desc: "A sprawling single-level ranch home built for comfortable living.",
+          tags: ["Residential", "Ranch", "Single Storey"],
+          features: [
+            "Single-level layout",
+            "3-bay garage",
+            "Wrap-around porch",
+            "Covered breezeway",
+          ],
+          interior: [
+            "Open great room",
+            "Shaker cabinetry",
+            "Beamed ceilings",
+            "Spa master bathroom",
+          ],
+          landscape: "Sweeping front drive lined with mature trees.",
+          image: "assets/images/projects/project-5/front.jpg",
+        },
+
+        {
+          id: 6,
+          type: "residential",
+          title: "Duplex Development",
+          specs: "5 Rooms · 2 Baths per unit",
+          desc: "A well-designed dual occupancy development maximising land value.",
+          tags: ["Duplex", "Investment", "Residential"],
+          features: [
+            "2 self-contained units",
+            "Private entries",
+            "Separate utilities",
+            "Shared driveway",
+          ],
+          interior: [
+            "Open-plan layouts",
+            "Stone benchtops",
+            "Split-system AC",
+            "Ample storage",
+          ],
+          landscape: "Low-maintenance landscaping and private courtyards.",
+          image: "assets/images/projects/project-6/front.jpg",
+        },
+
+        {
+          id: 7,
+          type: "civil",
+          title: "Roadworks",
+          specs: "Multiple completed road construction projects",
+          desc: "A collection of roadworks projects completed by the company including road construction, upgrades, drainage and surface improvements.",
+          tags: ["Civil Works", "Road Construction"],
+          image: "assets/images/projects/project-7/img-1.jpg",
+
+          roads: [
+            {
+              title: "Main Access Road Upgrade",
+
+              images:[
+                "assets/images/projects/project-7/img-2.jpg",
+                
+              ],
+
+              description: "Construction and upgrading of an accessroad including earthworks drainage systems and final surfacing",
+
+            },
+
+            {
+              title: "Community Road Development",
+
+              images: [
+                "assets/images/projects/project-7/img-3.jpg",
+                
+              ],
+            }
+          ]
+        },
+
+        {
+          id: 8,
+          type: "civil",
+          title: "Bridge",
+          specs: "Multiple completed bridge projects",
+          desc: "A collection of multiple bridge projects developed by the company including upgrades and surface improvements",
+          tags: ["civil works", "Bridge Construction projects"],
+          image: "assets/images/projects/project-8/img-1.jpg",
+
+
+          bridge:[
+            {
+              title: "Projet Horizon Bridge",
+
+              images:[
+                "assets/images/projects/project-8/img-2.jpg"
+              ],
+              desc: "Pre-cast concrete bridge completed in 2025 to connect communities",
+            },
+
+            {
+              title: "Bridge link development",
+              images:[
+                "assets/images/projects/project-8/img-3"
+              ],
+              desc: "Construction of a durable bridge structure designed to improve connectivity, enhance transport access, and provide a reliable crossing solution.",
+            },
+
+            {
+              title: "Mgumo River Bridge",
+              images:[
+                "assets/images/projects/project-8/img-4"
+              ],
+
+              desc: "Reinforced concrete bridge construction delivering strength, stability, and dependable access across challenging terrain."
+            }
+          ],
+
+        },
+
+        {
+          id: 9,
+          type: "civil",
+          title: "Water Works",
+          specs: "click to see all projects",
+          desc: "",
+          tags: ["Civil Works", "Water Works"],
+          image: "assets/images/projects/projects-9/img-1.jpg",
+
+          waterworks:[
+            {
+              title: "",
+
+              images: [
+
+              ],
+
+              desc:""
+            },
+
+            {
+              title:"",
+
+              images:[
+
+              ],
+
+              desc:""
+            }
+          ]
+        },
+
+      ];
+
+      // BUILD GALLERY AUTOMATICALLY
+
+      function getProjectViews(projectId) {
+
+  const base = `assets/images/projects/project-${projectId}`;
+
+
+  if (projectId === 7 || projectId === 8 || projectId === 9) {
+
+    return [
+      { label: "Image 1", src: `${base}/img-1.jpg` },
+      { label: "Image 2", src: `${base}/img-2.jpg` },
+      { label: "Image 3", src: `${base}/img-3.jpg` },
+      { label: "Image 4", src: `${base}/img-4.jpg` },
+    ];
+
+  }
+
+
+  return [
+    { label: "Front", src: `${base}/front.jpg` },
+    { label: "Back", src: `${base}/back.jpg` },
+    { label: "Living", src: `${base}/living.jpg` },
+    { label: "Bedroom", src: `${base}/bedroom.jpg` },
+    { label: "Kitchen", src: `${base}/kitchen.jpg` },
+    { label: "Garden", src: `${base}/garden.jpg` },
+  ];
+
+}
+
+      // PROJECT GRID
+
+      function renderProjGrid() {
+        const residential = projects.filter((p) => p.type === "residential");
+
+        const civil = projects.filter((p) => p.type === "civil");
+
+        const residentGrid = document.getElementById("resident-grid");
+
+        const civilGrid = document.getElementById("civil-grid");
+
+        if (residentGrid) {
+          residentGrid.innerHTML = residential
+            .map(
+              (p) => `
+
+      <div class="proj-card"
+           onclick="openProject(${p.id})">
+
+        <div class="proj-card-img"
+             style="
+               background-image:url('${p.image}');
+               background-size:cover;
+               background-position:center;
+             ">
+        </div>
+
+        <div class="proj-card-body">
+          <h3>${p.title}</h3>
+          <p class="specs">${p.specs}</p>
+          <span class="vl">View Project</span>
+        </div>
+
+      </div>
+
+    `,
+            )
+            .join("");
+        }
+
+        if (civilGrid) {
+          civilGrid.innerHTML = civil
+            .map(
+              (p) => `
+
+      <div class="proj-card"
+           onclick="openProject(${p.id})">
+
+        <div class="proj-card-img"
+             style="
+               background-image:url('${p.image}');
+               background-size:cover;
+               background-position:center;
+             ">
+        </div>
+
+        <div class="proj-card-body">
+          <h3>${p.title}</h3>
+          <p class="specs">${p.specs}</p>
+          <span class="vl">View Project</span>
+        </div>
+
+      </div>
+
+    `,
+            )
+            .join("");
+        }
+      }
+
+      // OPEN PROJECT
+
+      function openProject(id) {
+        activeProj = projects.find((p) => p.id === id);
+        activeView = 0;
+
+        document.getElementById("projects-list").style.display = "none";
+
+        const det = document.getElementById("project-detail");
+
+        det.style.display = "block";
+
+        renderDetail();
+
+        window.scrollTo(0, 0);
+      }
+
+      // RENDER DETAIL PAGE
+
+      function renderDetail() {
+        const p = activeProj;
+        const views = getProjectViews(p.id);
+
+        let roadsHTML = "";
+
+        if(p.roads){
+
+        roadsHTML = `
+
+        <div class="roads-section">
+
+        ${p.roads.map(r => `
+
+        <div class="road-item">
+
+        <div class="road-images">
+
+        ${r.images.map(img => `
+
+        <img src="${img}">
+
+        `).join("")}
+
+        </div>
+
+
+        <h2>${r.title}</h2>
+
+        <p>${r.description}</p>
+
+
+        </div>
+
+        `).join("")}
+
+        </div>
+
+        `;
+
+        }
+
+        let bridgeHTML = "";
+
+        if(p.bridge){
+
+        bridgeHTML = `
+
+        <div class="bridge-section">
+
+        ${p.bridge.map(r => `
+
+        <div class="bridge-item">
+
+        <div class="bridge-images">
+
+        ${r.images.map(img => `
+
+        <img src="${img}">
+
+        `).join("")}
+
+        </div>
+
+
+        <h2>${r.title}</h2>
+
+        <p>${r.description}</p>
+
+
+        </div>
+
+        `).join("")}
+
+        </div>
+
+        `;
+
+        }
+
+
+
+        document.getElementById("project-detail").innerHTML = `
+
+    <div class="detail-back" onclick="closeDetail()">
+      ← Back to Projects
+    </div>
+
+    <div class="detail-hero">
+      <h1>${p.title}</h1>
+      <div class="specs">${p.specs}</div>
+      <p class="desc">${p.desc}</p>
+
+      <div class="tags-row">
+        ${p.tags.map((t) => `<span class="tag">${t}</span>`).join("")}
+      </div>
+    </div>
+
+    <div class="gallery-section">
+
+      <div class="gallery-lbl">Project Gallery</div>
+
+      <div class="gallery-main" id="gm">
+
+        <div
+          class="gm-ph"
+          style="
+            background-image:url('${views[0].src}');
+            background-size:cover;
+            background-position:center;
+          ">
+        </div>
+
+        <div class="view-badge">
+          ${views[0].label}
+        </div>
+
+      </div>
+
+      <div class="gallery-thumbs">
+
+        ${views
+          .map(
+            (v, i) => `
+
+          <div
+            class="g-thumb ${i === 0 ? "active" : ""}"
+            onclick="switchView(${i})">
+
+            <div
+              class="g-thumb-ph"
+              style="
+                background-image:url('${v.src}');
+                background-size:cover;
+                background-position:center;
+              ">
+            </div>
+
+            <div class="g-thumb-lbl">
+              ${v.label}
+            </div>
+
+          </div>
+
+        `,
+          )
+          .join("")}
+
+      </div>
+
+    </div>
+
+    ${roadsHTML}
+    ${bridgeHTML} 
+
+${
+  p.type === "residential"
+
+  ? `
+
+  <div class="detail-cards">
+
+    <div class="d-card">
+      <h4>Property Features</h4>
+      <ul>${p.features.map((f) => `<li>${f}</li>`).join("")}</ul>
+    </div>
+
+    <div class="d-card">
+      <h4>Interior Highlights</h4>
+      <ul>${p.interior.map((f) => `<li>${f}</li>`).join("")}</ul>
+    </div>
+
+    <div class="d-card full">
+      <h4>Landscaping</h4>
+      <ul><li>${p.landscape}</li></ul>
+    </div>
+
+  </div>
+
+  `
+
+  : ""
+
+}
+
+`;
+      }
+
+      // SWITCH GALLERY IMAGE
+
+      function switchView(i) {
+        activeView = i;
+
+        const views = getProjectViews(activeProj.id);
+
+        document.getElementById("gm").innerHTML = `
+
+    <div
+      class="gm-ph"
+      style="
+        background-image:url('${views[i].src}');
+        background-size:cover;
+        background-position:center;
+      ">
+    </div>
+
+    <div class="view-badge">
+      ${views[i].label}
+    </div>
+
+  `;
+
+        document.querySelectorAll(".g-thumb").forEach((thumb, index) => {
+          thumb.classList.toggle("active", index === i);
+        });
+      }
+
+      // CLOSE PROJECT
+
+      function closeDetail() {
+        document.getElementById("project-detail").style.display = "none";
+        document.getElementById("projects-list").style.display = "block";
+
+        window.scrollTo(0, 0);
+      }
+
+      // NAVIGATION
+
+      function goTo(page) {
+        document
+          .querySelectorAll(".page")
+          .forEach((p) => p.classList.remove("active"));
+        document.getElementById("page-" + page).classList.add("active");
+        document
+          .querySelectorAll(".nav-links a, .mobile-menu a")
+          .forEach((a) => {
+            a.classList.toggle("active", a.dataset.page === page);
+          });
+        if (page === "projects") renderProjGrid();
+        document.getElementById("mobileMenu").classList.remove("open");
+        document.getElementById("ham").classList.remove("open");
+        window.scrollTo(0, 0);
+
+        // Save current page to URL
+        window.location.hash = page;
+      }
+
+      // WHATSAPP CHAT FEATURE
+
+const WA = "254793017756";
+
+// Unique ID per visit so engineer can cross-reference leads
+const REF = "NCW-" + Math.random().toString(36).substring(2,6).toUpperCase();
+
+const lead = { type: null, location: null, timeline: null };
+
+let botState = "GREET";
+
+const HANDOVER_TRIGGERS = /how much|cost|price|quote|budget|how long|timeline|duration|rates|charges|estimate/i;
+
+function getBotResponse(input) {
+  const txt = input.trim();
+  const low = txt.toLowerCase();
+
+  if (HANDOVER_TRIGGERS.test(low) && botState !== "HANDOVER") {
+    return triggerHandover();
+  }
+
+  switch (botState) {
+
+    case "GREET":
+      if (/house|home|bungalow|villa|apartment|bedroom|residential/i.test(low)) {
+        lead.type = "Residential";
+      } else if (/road|bridge|drainage|civil|water|sewer/i.test(low)) {
+        lead.type = "Civil Works";
+      } else if (/office|warehouse|shop|commercial|factory/i.test(low)) {
+        lead.type = "Commercial";
+      } else if (/renovat|repair|extension|remodel/i.test(low)) {
+        lead.type = "Renovation";
+      } else {
+        return "Sure is this a residential, commercial, or civil works project?";
+      }
+      botState = "LOCATION";
+      return `Got it  ${lead.type} project. Where is the site located?`;
+
+    case "LOCATION":
+      lead.location = txt;
+      botState = "TIMELINE";
+      return "And roughly when are you hoping to start?";
+
+    case "TIMELINE":
+      lead.timeline = txt;
+      return triggerHandover();
+
+    case "HANDOVER":
+      return "Our engineer will pick up from here on WhatsApp. Feel free to share any extra details there.";
+  }
+}
+
+function triggerHandover() {
+  botState = "HANDOVER";
+
+  const clientMsg = `Hi, I'm reaching out about my project [${REF}]`;
+  const waUrl = `https://wa.me/${WA}?text=${encodeURIComponent(clientMsg)}`;
+
+  const summary = [
+    `📋 New Lead — Ref: ${REF}`,
+    lead.type     ? `Type: ${lead.type}`         : null,
+    lead.location ? `Location: ${lead.location}` : null,
+    lead.timeline ? `Timeline: ${lead.timeline}` : null,
+  ].filter(Boolean).join("\n");
+
+  const waPrompt = document.getElementById("waPrompt");
+  if (waPrompt) {
+    waPrompt.dataset.waUrl    = waUrl;
+    waPrompt.dataset.summary  = summary;
+    waPrompt.style.display    = "block";
+  }
+
+  return `For accurate costing and timelines chat with our engineer directly on whatsapp for faster replies.`;
+}
+
+
+let chatOpen = false, msgCount = 0;
+
+function toggleChat() {
+  chatOpen = !chatOpen;
+  document.getElementById("chatWindow").classList.toggle("open", chatOpen);
+  document.getElementById("chatNotif").style.display = "none";
+  if (chatOpen && msgCount === 0) {
+    setTimeout(() => {
+      addMsg("bot", "Hi 👋 Welcome to MsTR Civil Works. What kind of project are you thinking about?");
+      msgCount++;
+    }, 400);
+  }
+}
+
+function openChat() {
+  goTo("home");
+  setTimeout(() => { if (!chatOpen) toggleChat(); }, 300);
+}
+
+function addMsg(from, text) {
+  const c = document.getElementById("chatMsgs");
+  const t = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+  const d = document.createElement("div");
+  d.className = `msg msg-${from}`;
+  d.innerHTML = `<div class="msg-bub">${text}</div><div class="msg-time">${t}</div>`;
+  c.appendChild(d);
+  c.scrollTop = c.scrollHeight;
+}
+
+function sendMsg() {
+  const inp = document.getElementById("chatInput");
+  const txt = inp.value.trim();
+  if (!txt) return;
+  addMsg("user", txt);
+  inp.value = "";
+  msgCount++;
+  setTimeout(() => addMsg("bot", getBotResponse(txt)), 700);
+}
+
+function openWA() {
+  const waPrompt = document.getElementById("waPrompt");
+  window.open(waPrompt.dataset.waUrl || `https://wa.me/${WA}`, "_blank");
+}
+
+setTimeout(() => { document.getElementById("chatNotif").style.display = "block"; }, 2500);
+
+      renderProjGrid();
+      
+      // On load, go to whatever page is in the URL hash
+     function loadPageFromHash() {
+      const page = window.location.hash.replace("#", "") || "home";
+
+      if (document.getElementById("page-" + page)) {
+      goTo(page);
+      } else {
+      goTo("home");
+    }
+  }
+
+  document.querySelectorAll("[data-page]").forEach(link => {
+  link.addEventListener("click", function(e) {
+    e.preventDefault();
+    goTo(this.dataset.page);
+  });
+});
+
+window.addEventListener("load", loadPageFromHash);
+window.addEventListener("hashchange", loadPageFromHash);
+    </script>
+  </body>
+</html>
