@@ -539,85 +539,63 @@
       /*ROADS GALLERY SECTION*/
 
       .roads-section {
-         margin-top:50px;
-        }
-        .road-card {
-            margin-bottom:50px;
-        }
-        .road-images {
-            display:flex;
-            gap:20px;
-            flex-wrap:wrap;
-        }
+        margin-top: 50px;
+      }
+      .road-card {
+        margin-bottom: 50px;
+      }
+      .road-images {
+        display: flex;
+        gap: 20px;
+        flex-wrap: wrap;
+      }
+      .road-images img {
+        width: calc(50% - 10px);
+        height: 300px;
+        object-fit: cover;
+        border-radius: 20px;
+      }
+      .road-description {
+        margin-top: 20px;
+      }
+
+      @media (max-width: 700px) {
         .road-images img {
-
-            width:calc(50% - 10px);
-            height:300px;
-            object-fit:cover;
-            border-radius:20px;
-
+          width: 100%;
         }
-        .road-description {
-
-            margin-top:20px;
-
-        }
-
-        @media(max-width:700px){
-
-            .road-images img {
-
-                width:100%;
-
-            }
-
-}
+      }
 
       /*BRIDGE PROJECT GALLERY*/
       .bridge-section {
-    margin-top:50px;
-}
+        margin-top: 50px;
+      }
 
+      .bridge-card {
+        margin-bottom: 50px;
+      }
 
-.bridge-card {
-    margin-bottom:50px;
-}
+      .bridge-images {
+        display: flex;
+        gap: 20px;
+        flex-wrap: wrap;
+      }
 
+      .bridge-images img {
+        width: calc(50% - 10px);
+        height: 300px;
+        object-fit: cover;
+        border-radius: 20px;
+      }
 
-.bridge-images {
-    display:flex;
-    gap:20px;
-    flex-wrap:wrap;
-}
+      .bridge-description {
+        margin-top: 20px;
+      }
 
-
-.bridge-images img {
-
-    width:calc(50% - 10px);
-    height:300px;
-    object-fit:cover;
-    border-radius:20px;
-
-}
-
-
-.bridge-description {
-
-    margin-top:20px;
-
-}
-
-
-
-@media(max-width:700px){
-
-    .bridge-images img {
-
-        width:100%;
-
-    }
-
-}
+      @media (max-width: 700px) {
+        .bridge-images img {
+          width: 100%;
+        }
+      }
 
       /* DETAIL */
 
@@ -1710,11 +1688,17 @@
   <body>
     <!-- NAV -->
     <nav>
-      <div class="nav-logo" onclick="goTo('home')" style="cursor: pointer;">
+      <div class="nav-logo" onclick="goTo('home')" style="cursor: pointer">
         <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M14 4L3 13h3v11h6v-7h4v7h6V13h3L14 4z" stroke="white" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+          <path
+            d="M14 4L3 13h3v11h6v-7h4v7h6V13h3L14 4z"
+            stroke="white"
+            stroke-width="1.5"
+            fill="none"
+            stroke-linejoin="round"
+          />
         </svg>
-          MsTR CIVIL WORKS
+        MsTR CIVIL WORKS
       </div>
       <div class="nav-links">
         <a href="#" class="active" data-page="home">Home</a>
@@ -2211,13 +2195,13 @@
         </p>
         <div class="three-grid">
           <div class="rm-img b1">
-            <img src="assets/images/services/building/img-1.jpg" alt="">
+            <img src="assets/images/services/building/img-1.jpg" alt="" />
           </div>
           <div class="rm-img b2">
-            <img src="assets/images/services/building/img-2.jpg" alt="">
+            <img src="assets/images/services/building/img-2.jpg" alt="" />
           </div>
           <div class="rm-img b3">
-            <img src="assets/images/services/building/img-3.jpg" alt="">
+            <img src="assets/images/services/building/img-3.jpg" alt="" />
           </div>
         </div>
       </div>
@@ -2232,7 +2216,7 @@
         </p>
         <div class="pm-layout">
           <div class="pm-img">
-            <img src="assets/images/services/interior/img-1.jpg" alt="">
+            <img src="assets/images/services/interior/img-1.jpg" alt="" />
           </div>
           <div class="pm-list">
             <ul>
@@ -2247,10 +2231,10 @@
         </div>
         <div class="pm-sub">
           <div class="sub-img s1">
-            <img src="assets/images/services/interior/img-2.jpg" alt="">
+            <img src="assets/images/services/interior/img-2.jpg" alt="" />
           </div>
           <div class="sub-img s2">
-            <img src="assets/images/services/interior/img-3.jpg" alt="">
+            <img src="assets/images/services/interior/img-3.jpg" alt="" />
           </div>
         </div>
       </div>
@@ -2265,13 +2249,13 @@
         </p>
         <div class="three-grid">
           <div class="rm-img ba1">
-            <img src="assets/images/services/architectural/img-1.jpg" alt="">
+            <img src="assets/images/services/architectural/img-1.jpg" alt="" />
           </div>
           <div class="rm-img ba2">
-            <img src="assets/images/services/architectural/img-2.jpg" alt="">
+            <img src="assets/images/services/architectural/img-2.jpg" alt="" />
           </div>
           <div class="rm-img ba3">
-            <img src="assets/images/services/architectural/img-3.jpg" alt="">
+            <img src="assets/images/services/architectural/img-3.jpg" alt="" />
           </div>
         </div>
       </div>
@@ -2699,7 +2683,6 @@
       </button>
     </div>
     <script>
-
       // PROJECTS DATA
 
       const projects = [
@@ -2866,24 +2849,18 @@
             {
               title: "Main Access Road Upgrade",
 
-              images:[
-                "assets/images/projects/project-7/img-2.jpg",
-                
-              ],
+              images: ["assets/images/projects/project-7/img-2.jpg"],
 
-              description: "Construction and upgrading of an accessroad including earthworks drainage systems and final surfacing",
-
+              description:
+                "Construction and upgrading of an accessroad including earthworks drainage systems and final surfacing",
             },
 
             {
               title: "Community Road Development",
 
-              images: [
-                "assets/images/projects/project-7/img-3.jpg",
-                
-              ],
-            }
-          ]
+              images: ["assets/images/projects/project-7/img-3.jpg"],
+            },
+          ],
         },
 
         {
@@ -2895,35 +2872,27 @@
           tags: ["civil works", "Bridge Construction projects"],
           image: "assets/images/projects/project-8/img-1.jpg",
 
-
-          bridge:[
+          bridge: [
             {
               title: "Projet Horizon Bridge",
 
-              images:[
-                "assets/images/projects/project-8/img-2.jpg"
-              ],
+              images: ["assets/images/projects/project-8/img-2.jpg"],
               desc: "Pre-cast concrete bridge completed in 2025 to connect communities",
             },
 
             {
               title: "Bridge link development",
-              images:[
-                "assets/images/projects/project-8/img-3"
-              ],
+              images: ["assets/images/projects/project-8/img-3"],
               desc: "Construction of a durable bridge structure designed to improve connectivity, enhance transport access, and provide a reliable crossing solution.",
             },
 
             {
               title: "Mgumo River Bridge",
-              images:[
-                "assets/images/projects/project-8/img-4"
-              ],
+              images: ["assets/images/projects/project-8/img-4"],
 
-              desc: "Reinforced concrete bridge construction delivering strength, stability, and dependable access across challenging terrain."
-            }
+              desc: "Reinforced concrete bridge construction delivering strength, stability, and dependable access across challenging terrain.",
+            },
           ],
-
         },
 
         {
@@ -2935,60 +2904,49 @@
           tags: ["Civil Works", "Water Works"],
           image: "assets/images/projects/projects-9/img-1.jpg",
 
-          waterworks:[
+          waterworks: [
             {
               title: "",
 
-              images: [
+              images: [],
 
-              ],
-
-              desc:""
+              desc: "",
             },
 
             {
-              title:"",
+              title: "",
 
-              images:[
+              images: [],
 
-              ],
-
-              desc:""
-            }
-          ]
+              desc: "",
+            },
+          ],
         },
-
       ];
 
       // BUILD GALLERY AUTOMATICALLY
 
       function getProjectViews(projectId) {
+        const base = `assets/images/projects/project-${projectId}`;
 
-  const base = `assets/images/projects/project-${projectId}`;
+        if (projectId === 7 || projectId === 8 || projectId === 9) {
+          return [
+            { label: "Image 1", src: `${base}/img-1.jpg` },
+            { label: "Image 2", src: `${base}/img-2.jpg` },
+            { label: "Image 3", src: `${base}/img-3.jpg` },
+            { label: "Image 4", src: `${base}/img-4.jpg` },
+          ];
+        }
 
-
-  if (projectId === 7 || projectId === 8 || projectId === 9) {
-
-    return [
-      { label: "Image 1", src: `${base}/img-1.jpg` },
-      { label: "Image 2", src: `${base}/img-2.jpg` },
-      { label: "Image 3", src: `${base}/img-3.jpg` },
-      { label: "Image 4", src: `${base}/img-4.jpg` },
-    ];
-
-  }
-
-
-  return [
-    { label: "Front", src: `${base}/front.jpg` },
-    { label: "Back", src: `${base}/back.jpg` },
-    { label: "Living", src: `${base}/living.jpg` },
-    { label: "Bedroom", src: `${base}/bedroom.jpg` },
-    { label: "Kitchen", src: `${base}/kitchen.jpg` },
-    { label: "Garden", src: `${base}/garden.jpg` },
-  ];
-
-}
+        return [
+          { label: "Front", src: `${base}/front.jpg` },
+          { label: "Back", src: `${base}/back.jpg` },
+          { label: "Living", src: `${base}/living.jpg` },
+          { label: "Bedroom", src: `${base}/bedroom.jpg` },
+          { label: "Kitchen", src: `${base}/kitchen.jpg` },
+          { label: "Garden", src: `${base}/garden.jpg` },
+        ];
+      }
 
       // PROJECT GRID
 
@@ -3085,23 +3043,28 @@
 
         let roadsHTML = "";
 
-        if(p.roads){
-
-        roadsHTML = `
+        if (p.roads) {
+          roadsHTML = `
 
         <div class="roads-section">
 
-        ${p.roads.map(r => `
+        ${p.roads
+          .map(
+            (r) => `
 
         <div class="road-item">
 
         <div class="road-images">
 
-        ${r.images.map(img => `
+        ${r.images
+          .map(
+            (img) => `
 
         <img src="${img}">
 
-        `).join("")}
+        `,
+          )
+          .join("")}
 
         </div>
 
@@ -3113,33 +3076,39 @@
 
         </div>
 
-        `).join("")}
+        `,
+          )
+          .join("")}
 
         </div>
 
         `;
-
         }
 
         let bridgeHTML = "";
 
-        if(p.bridge){
-
-        bridgeHTML = `
+        if (p.bridge) {
+          bridgeHTML = `
 
         <div class="bridge-section">
 
-        ${p.bridge.map(r => `
+        ${p.bridge
+          .map(
+            (r) => `
 
         <div class="bridge-item">
 
         <div class="bridge-images">
 
-        ${r.images.map(img => `
+        ${r.images
+          .map(
+            (img) => `
 
         <img src="${img}">
 
-        `).join("")}
+        `,
+          )
+          .join("")}
 
         </div>
 
@@ -3151,15 +3120,14 @@
 
         </div>
 
-        `).join("")}
+        `,
+          )
+          .join("")}
 
         </div>
 
         `;
-
         }
-
-
 
         document.getElementById("project-detail").innerHTML = `
 
@@ -3236,8 +3204,7 @@
 
 ${
   p.type === "residential"
-
-  ? `
+    ? `
 
   <div class="detail-cards">
 
@@ -3259,9 +3226,7 @@ ${
   </div>
 
   `
-
-  : ""
-
+    : ""
 }
 
 `;
@@ -3328,148 +3293,167 @@ ${
 
       // WHATSAPP CHAT FEATURE
 
-const WA = "254793017756";
+      const WA = "254793017756";
 
-// Unique ID per visit so engineer can cross-reference leads
-const REF = "NCW-" + Math.random().toString(36).substring(2,6).toUpperCase();
+      // Unique ID per visit so engineer can cross-reference leads
+      const REF =
+        "NCW-" + Math.random().toString(36).substring(2, 6).toUpperCase();
 
-const lead = { type: null, location: null, timeline: null };
+      const lead = { type: null, location: null, timeline: null };
 
-let botState = "GREET";
+      let botState = "GREET";
 
-const HANDOVER_TRIGGERS = /how much|cost|price|quote|budget|how long|timeline|duration|rates|charges|estimate/i;
+      const HANDOVER_TRIGGERS =
+        /how much|cost|price|quote|budget|how long|timeline|duration|rates|charges|estimate/i;
 
-function getBotResponse(input) {
-  const txt = input.trim();
-  const low = txt.toLowerCase();
+      function getBotResponse(input) {
+        const txt = input.trim();
+        const low = txt.toLowerCase();
 
-  if (HANDOVER_TRIGGERS.test(low) && botState !== "HANDOVER") {
-    return triggerHandover();
-  }
+        if (HANDOVER_TRIGGERS.test(low) && botState !== "HANDOVER") {
+          return triggerHandover();
+        }
 
-  switch (botState) {
+        switch (botState) {
+          case "GREET":
+            if (
+              /house|home|bungalow|villa|apartment|bedroom|residential/i.test(
+                low,
+              )
+            ) {
+              lead.type = "Residential";
+            } else if (/road|bridge|drainage|civil|water|sewer/i.test(low)) {
+              lead.type = "Civil Works";
+            } else if (/office|warehouse|shop|commercial|factory/i.test(low)) {
+              lead.type = "Commercial";
+            } else if (/renovat|repair|extension|remodel/i.test(low)) {
+              lead.type = "Renovation";
+            } else {
+              return "Sure is this a residential, commercial, or civil works project?";
+            }
+            botState = "LOCATION";
+            return `Got it  ${lead.type} project. Where is the site located?`;
 
-    case "GREET":
-      if (/house|home|bungalow|villa|apartment|bedroom|residential/i.test(low)) {
-        lead.type = "Residential";
-      } else if (/road|bridge|drainage|civil|water|sewer/i.test(low)) {
-        lead.type = "Civil Works";
-      } else if (/office|warehouse|shop|commercial|factory/i.test(low)) {
-        lead.type = "Commercial";
-      } else if (/renovat|repair|extension|remodel/i.test(low)) {
-        lead.type = "Renovation";
-      } else {
-        return "Sure is this a residential, commercial, or civil works project?";
+          case "LOCATION":
+            lead.location = txt;
+            botState = "TIMELINE";
+            return "And roughly when are you hoping to start?";
+
+          case "TIMELINE":
+            lead.timeline = txt;
+            return triggerHandover();
+
+          case "HANDOVER":
+            return "Our engineer will pick up from here on WhatsApp. Feel free to share any extra details there.";
+        }
       }
-      botState = "LOCATION";
-      return `Got it  ${lead.type} project. Where is the site located?`;
 
-    case "LOCATION":
-      lead.location = txt;
-      botState = "TIMELINE";
-      return "And roughly when are you hoping to start?";
+      function triggerHandover() {
+        botState = "HANDOVER";
 
-    case "TIMELINE":
-      lead.timeline = txt;
-      return triggerHandover();
+        const clientMsg = `Hi, I'm reaching out about my project [${REF}]`;
+        const waUrl = `https://wa.me/${WA}?text=${encodeURIComponent(clientMsg)}`;
 
-    case "HANDOVER":
-      return "Our engineer will pick up from here on WhatsApp. Feel free to share any extra details there.";
-  }
-}
+        const summary = [
+          `📋 New Lead — Ref: ${REF}`,
+          lead.type ? `Type: ${lead.type}` : null,
+          lead.location ? `Location: ${lead.location}` : null,
+          lead.timeline ? `Timeline: ${lead.timeline}` : null,
+        ]
+          .filter(Boolean)
+          .join("\n");
 
-function triggerHandover() {
-  botState = "HANDOVER";
+        const waPrompt = document.getElementById("waPrompt");
+        if (waPrompt) {
+          waPrompt.dataset.waUrl = waUrl;
+          waPrompt.dataset.summary = summary;
+          waPrompt.style.display = "block";
+        }
 
-  const clientMsg = `Hi, I'm reaching out about my project [${REF}]`;
-  const waUrl = `https://wa.me/${WA}?text=${encodeURIComponent(clientMsg)}`;
+        return `For accurate costing and timelines chat with our engineer directly on whatsapp for faster replies.`;
+      }
 
-  const summary = [
-    `📋 New Lead — Ref: ${REF}`,
-    lead.type     ? `Type: ${lead.type}`         : null,
-    lead.location ? `Location: ${lead.location}` : null,
-    lead.timeline ? `Timeline: ${lead.timeline}` : null,
-  ].filter(Boolean).join("\n");
+      let chatOpen = false,
+        msgCount = 0;
 
-  const waPrompt = document.getElementById("waPrompt");
-  if (waPrompt) {
-    waPrompt.dataset.waUrl    = waUrl;
-    waPrompt.dataset.summary  = summary;
-    waPrompt.style.display    = "block";
-  }
+      function toggleChat() {
+        chatOpen = !chatOpen;
+        document
+          .getElementById("chatWindow")
+          .classList.toggle("open", chatOpen);
+        document.getElementById("chatNotif").style.display = "none";
+        if (chatOpen && msgCount === 0) {
+          setTimeout(() => {
+            addMsg(
+              "bot",
+              "Hi 👋 Welcome to MsTR Civil Works. What kind of project are you thinking about?",
+            );
+            msgCount++;
+          }, 400);
+        }
+      }
 
-  return `For accurate costing and timelines chat with our engineer directly on whatsapp for faster replies.`;
-}
+      function openChat() {
+        goTo("home");
+        setTimeout(() => {
+          if (!chatOpen) toggleChat();
+        }, 300);
+      }
 
+      function addMsg(from, text) {
+        const c = document.getElementById("chatMsgs");
+        const t = new Date().toLocaleTimeString([], {
+          hour: "2-digit",
+          minute: "2-digit",
+        });
+        const d = document.createElement("div");
+        d.className = `msg msg-${from}`;
+        d.innerHTML = `<div class="msg-bub">${text}</div><div class="msg-time">${t}</div>`;
+        c.appendChild(d);
+        c.scrollTop = c.scrollHeight;
+      }
 
-let chatOpen = false, msgCount = 0;
+      function sendMsg() {
+        const inp = document.getElementById("chatInput");
+        const txt = inp.value.trim();
+        if (!txt) return;
+        addMsg("user", txt);
+        inp.value = "";
+        msgCount++;
+        setTimeout(() => addMsg("bot", getBotResponse(txt)), 700);
+      }
 
-function toggleChat() {
-  chatOpen = !chatOpen;
-  document.getElementById("chatWindow").classList.toggle("open", chatOpen);
-  document.getElementById("chatNotif").style.display = "none";
-  if (chatOpen && msgCount === 0) {
-    setTimeout(() => {
-      addMsg("bot", "Hi 👋 Welcome to MsTR Civil Works. What kind of project are you thinking about?");
-      msgCount++;
-    }, 400);
-  }
-}
+      function openWA() {
+        const waPrompt = document.getElementById("waPrompt");
+        window.open(waPrompt.dataset.waUrl || `https://wa.me/${WA}`, "_blank");
+      }
 
-function openChat() {
-  goTo("home");
-  setTimeout(() => { if (!chatOpen) toggleChat(); }, 300);
-}
-
-function addMsg(from, text) {
-  const c = document.getElementById("chatMsgs");
-  const t = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-  const d = document.createElement("div");
-  d.className = `msg msg-${from}`;
-  d.innerHTML = `<div class="msg-bub">${text}</div><div class="msg-time">${t}</div>`;
-  c.appendChild(d);
-  c.scrollTop = c.scrollHeight;
-}
-
-function sendMsg() {
-  const inp = document.getElementById("chatInput");
-  const txt = inp.value.trim();
-  if (!txt) return;
-  addMsg("user", txt);
-  inp.value = "";
-  msgCount++;
-  setTimeout(() => addMsg("bot", getBotResponse(txt)), 700);
-}
-
-function openWA() {
-  const waPrompt = document.getElementById("waPrompt");
-  window.open(waPrompt.dataset.waUrl || `https://wa.me/${WA}`, "_blank");
-}
-
-setTimeout(() => { document.getElementById("chatNotif").style.display = "block"; }, 2500);
+      setTimeout(() => {
+        document.getElementById("chatNotif").style.display = "block";
+      }, 2500);
 
       renderProjGrid();
-      
+
       // On load, go to whatever page is in the URL hash
-     function loadPageFromHash() {
-      const page = window.location.hash.replace("#", "") || "home";
+      function loadPageFromHash() {
+        const page = window.location.hash.replace("#", "") || "home";
 
-      if (document.getElementById("page-" + page)) {
-      goTo(page);
-      } else {
-      goTo("home");
-    }
-  }
+        if (document.getElementById("page-" + page)) {
+          goTo(page);
+        } else {
+          goTo("home");
+        }
+      }
 
-  document.querySelectorAll("[data-page]").forEach(link => {
-  link.addEventListener("click", function(e) {
-    e.preventDefault();
-    goTo(this.dataset.page);
-  });
-});
+      document.querySelectorAll("[data-page]").forEach((link) => {
+        link.addEventListener("click", function (e) {
+          e.preventDefault();
+          goTo(this.dataset.page);
+        });
+      });
 
-window.addEventListener("load", loadPageFromHash);
-window.addEventListener("hashchange", loadPageFromHash);
+      window.addEventListener("load", loadPageFromHash);
+      window.addEventListener("hashchange", loadPageFromHash);
     </script>
   </body>
 </html>
