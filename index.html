@@ -1353,6 +1353,31 @@
 
       /* CHAT WIDGET */
 
+      .chat-options {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        margin-top: 15px;
+      }
+
+      .chat-options button {
+        border: none;
+        background: #4f8178;
+        color: white;
+
+        padding: 12px;
+        border-radius: 18px;
+
+        text-align: left;
+        cursor: pointer;
+
+        font-size: 14px;
+      }
+
+      .chat-options button:hover {
+        opacity: 0.85;
+      }
+
       .chat-fab {
         position: fixed;
         left: 20px;
@@ -2042,8 +2067,8 @@
         <div>
           <div class="ft">Contacts</div>
           <p>Email: example@gmail.com</p>
-          <p>Whatsapp: +254793017756</p>
-          <p>Tel: +254793017756</p>
+          <p>Whatsapp: +2547xxxxxxxx</p>
+          <p>Tel: +2547xxxxxxxx</p>
         </div>
         <div>
           <div class="ft">Socials</div>
@@ -2133,8 +2158,8 @@
         <div>
           <div class="ft">Contacts</div>
           <p>Email: example@gmail.com</p>
-          <p>Whatsapp: +254793017756</p>
-          <p>Tel: +254793017756</p>
+          <p>Whatsapp: +2547xxxxxxxx</p>
+          <p>Tel: +2547xxxxxxxx</p>
         </div>
         <div>
           <div class="ft">Socials</div>
@@ -2608,8 +2633,8 @@
         <div>
           <div class="ft">Contacts</div>
           <p>Email: example@gmail.com</p>
-          <p>Whatsapp: +254793017756</p>
-          <p>Tel: +254793017756</p>
+          <p>Whatsapp: +2547xxxxxxxx</p>
+          <p>Tel: +2547xxxxxxxx</p>
         </div>
         <div>
           <div class="ft">Socials</div>
@@ -3443,140 +3468,166 @@
 
       // WHATSAPP CHAT FEATURE
 
-      const WA = "254793017756";
+      const WA = "254xxxxxxxxx";
 
-      // Unique ID per visit so engineer can cross-reference leads
       const REF =
         "NCW-" + Math.random().toString(36).substring(2, 6).toUpperCase();
 
-      const lead = { type: null, location: null, timeline: null };
+      let chatOpen = false;
+      let msgCount = 0;
 
-      let botState = "GREET";
-
-      const HANDOVER_TRIGGERS =
-        /how much|cost|price|quote|budget|how long|timeline|duration|rates|charges|estimate/i;
-
-      function getBotResponse(input) {
-        const txt = input.trim();
-        const low = txt.toLowerCase();
-
-        if (HANDOVER_TRIGGERS.test(low) && botState !== "HANDOVER") {
-          return triggerHandover();
-        }
-
-        switch (botState) {
-          case "GREET":
-            if (
-              /house|home|bungalow|villa|apartment|bedroom|residential/i.test(
-                low,
-              )
-            ) {
-              lead.type = "Residential";
-            } else if (/road|bridge|drainage|civil|water|sewer/i.test(low)) {
-              lead.type = "Civil Works";
-            } else if (/office|warehouse|shop|commercial|factory/i.test(low)) {
-              lead.type = "Commercial";
-            } else if (/renovat|repair|extension|remodel/i.test(low)) {
-              lead.type = "Renovation";
-            } else {
-              return "Sure is this a residential, commercial, or civil works project?";
-            }
-            botState = "LOCATION";
-            return `Got it  ${lead.type} project. Where is the site located?`;
-
-          case "LOCATION":
-            lead.location = txt;
-            botState = "TIMELINE";
-            return "And roughly when are you hoping to start?";
-
-          case "TIMELINE":
-            lead.timeline = txt;
-            return triggerHandover();
-
-          case "HANDOVER":
-            return "Our engineer will pick up from here on WhatsApp. Feel free to share any extra details there.";
-        }
-      }
-
-      function triggerHandover() {
-        botState = "HANDOVER";
-
-        const clientMsg = "Hi, I'm reaching out about my project [${REF}]";
-        const waUrl = `https://wa.me/${WA}?text=${encodeURIComponent(clientMsg)}`;
-
-        const summary = [
-          `📋 New Lead — Ref: ${REF}`,
-          lead.type ? `Type: ${lead.type}` : null,
-          lead.location ? `Location: ${lead.location}` : null,
-          lead.timeline ? `Timeline: ${lead.timeline}` : null,
-        ]
-          .filter(Boolean)
-          .join("\n");
-
-        const waPrompt = document.getElementById("waPrompt");
-        if (waPrompt) {
-          waPrompt.dataset.waUrl = waUrl;
-          waPrompt.dataset.summary = summary;
-          waPrompt.style.display = "block";
-        }
-
-        return `For accurate costing and timelines chat with our engineer directly on whatsapp for faster replies.`;
-      }
-
-      let chatOpen = false,
-        msgCount = 0;
+      // OPEN CHAT
 
       function toggleChat() {
         chatOpen = !chatOpen;
+
         document
           .getElementById("chatWindow")
           .classList.toggle("open", chatOpen);
+
         document.getElementById("chatNotif").style.display = "none";
+
         if (chatOpen && msgCount === 0) {
           setTimeout(() => {
             addMsg(
               "bot",
-              "Hi 👋 Welcome to MsTR Civil Works. What kind of project are you thinking about?",
+              `
+        Hi 👋 Welcome to MsTR Civil Works.
+
+        What project would you like to work on?
+
+        <div class="chat-options">
+
+          <button onclick="selectProject('House Construction')">
+          🏠 House Construction
+          </button>
+
+          <button onclick="selectProject('Apartments')">
+          🏢 Apartments
+          </button>
+
+          <button onclick="selectProject('Borehole / Water Works')">
+          💧 Borehole / Water Works
+          </button>
+
+          <button onclick="selectProject('Road Works')">
+          🛣 Road Works
+          </button>
+
+          <button onclick="selectProject('Bridge / Civil Works')">
+          🌉 Civil Works
+          </button>
+
+        </div>
+        `,
             );
+
             msgCount++;
           }, 400);
         }
       }
 
+      // WHEN CLIENT CLICKS A PROJECT BUTTON
+
+      function selectProject(project) {
+        addMsg("user", project);
+
+        const clientMsg = `Hello MsTR Civil Works.
+
+I am interested in:
+${project}
+
+Reference: ${REF}`;
+
+        const waUrl = `https://wa.me/${WA}?text=${encodeURIComponent(clientMsg)}`;
+
+        addMsg(
+          "bot",
+          "Thank you. Connecting you with our engineer on WhatsApp.",
+        );
+
+        setTimeout(() => {
+          window.open(waUrl, "_blank");
+        }, 800);
+      }
+
+      // OPEN CHAT FROM BUTTON
+
       function openChat() {
         goTo("home");
+
         setTimeout(() => {
-          if (!chatOpen) toggleChat();
+          if (!chatOpen) {
+            toggleChat();
+          }
         }, 300);
       }
 
+      // ADD MESSAGE
+
       function addMsg(from, text) {
         const c = document.getElementById("chatMsgs");
+
         const t = new Date().toLocaleTimeString([], {
           hour: "2-digit",
           minute: "2-digit",
         });
+
         const d = document.createElement("div");
+
         d.className = `msg msg-${from}`;
-        d.innerHTML = `<div class="msg-bub">${text}</div><div class="msg-time">${t}</div>`;
+
+        d.innerHTML = `
+  <div class="msg-bub">${text}</div>
+  <div class="msg-time">${t}</div>
+  `;
+
         c.appendChild(d);
+
         c.scrollTop = c.scrollHeight;
       }
 
+      // TEXT INPUT FALLBACK
+
       function sendMsg() {
         const inp = document.getElementById("chatInput");
+
         const txt = inp.value.trim();
+
         if (!txt) return;
+
         addMsg("user", txt);
+
         inp.value = "";
-        msgCount++;
-        setTimeout(() => addMsg("bot", getBotResponse(txt)), 700);
+
+        const message = `Hello MsTR Civil Works.
+
+Client enquiry:
+${txt}
+
+Reference: ${REF}`;
+
+        const waUrl = `https://wa.me/${WA}?text=${encodeURIComponent(message)}`;
+
+        setTimeout(() => {
+          addMsg(
+            "bot",
+            "Thanks for your enquiry. Connecting you with our engineer on WhatsApp.",
+          );
+
+          setTimeout(() => {
+            window.open(waUrl, "_blank");
+          }, 800);
+        }, 700);
       }
 
+      // WHATSAPP DIRECT BUTTON
+
       function openWA() {
-        const waPrompt = document.getElementById("waPrompt");
-        window.open(waPrompt.dataset.waUrl || `https://wa.me/${WA}`, "_blank");
+        window.open(`https://wa.me/${WA}`, "_blank");
       }
+
+      // CHAT NOTIFICATION
 
       setTimeout(() => {
         document.getElementById("chatNotif").style.display = "block";
