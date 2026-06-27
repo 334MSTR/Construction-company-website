@@ -1742,7 +1742,7 @@
             <div
               class="fp-img"
               style="
-                background-image: url(assets/images/projects/project-1/front.jpg);
+                background-image: url(assets/images/projects/residential/project-1/front.jpg);
               "
             ></div>
             <div class="fp-body">
@@ -1755,7 +1755,7 @@
             <div
               class="fp-img v2"
               style="
-                background-image: url(assets/images/projects/project-2/front.jpg);
+                background-image: url(assets/images/projects/residential/project-2/front.jpg);
               "
             ></div>
             <div class="fp-body">
@@ -1768,7 +1768,7 @@
             <div
               class="fp-img v3"
               style="
-                background-image: url(assets/images/projects/project-3/front.jpg);
+                background-image: url(assets/images/projects/residential/project-3/front.jpg);
               "
             ></div>
             <div class="fp-body">
@@ -2709,7 +2709,7 @@
           ],
           landscape:
             "Manicured front lawn with native drought-resistant plants, stone pathway to entrance, and a private rear garden with patio.",
-          image: "assets/images/projects/project-1/front.jpg",
+          image: "assets/images/projects/residential/project-1/front.jpg",
         },
 
         {
@@ -2735,7 +2735,7 @@
           ],
           landscape:
             "Lush hedged borders, mature shade trees and a rear deck overlooking a landscaped lawn.",
-          image: "assets/images/projects/project-2/front.jpg",
+          image: "assets/images/projects/residential/project-2/front.jpg",
         },
 
         {
@@ -2761,7 +2761,7 @@
           ],
           landscape:
             "Fully fenced yard with established garden beds and shaded pergola.",
-          image: "assets/images/projects/project-3/front.jpg",
+          image: "assets/images/projects/residential/project-3/front.jpg",
         },
 
         {
@@ -2787,7 +2787,7 @@
           ],
           landscape:
             "Terraced gardens with indigenous planting and illuminated pathways.",
-          image: "assets/images/projects/project-4/front.jpg",
+          image: "assets/images/projects/residential/project-4/front.jpg",
         },
 
         {
@@ -2810,7 +2810,7 @@
             "Spa master bathroom",
           ],
           landscape: "Sweeping front drive lined with mature trees.",
-          image: "assets/images/projects/project-5/front.jpg",
+          image: "assets/images/projects/residential/project-5/front.jpg",
         },
 
         {
@@ -2833,7 +2833,7 @@
             "Ample storage",
           ],
           landscape: "Low-maintenance landscaping and private courtyards.",
-          image: "assets/images/projects/project-6/front.jpg",
+          image: "assets/images/projects/residential/project-6/front.jpg",
         },
 
         {
@@ -2843,13 +2843,13 @@
           specs: "Multiple completed road construction projects",
           desc: "A collection of roadworks projects completed by the company including road construction, upgrades, drainage and surface improvements.",
           tags: ["Civil Works", "Road Construction"],
-          image: "assets/images/projects/project-7/img-1.jpg",
+          image: "assets/images/projects/civil/roads/project-7/img-1.jpg",
 
           roads: [
             {
               title: "Main Access Road Upgrade",
 
-              images: ["assets/images/projects/project-7/img-2.jpg"],
+              image: ["assets/images/projects/civil/roads/project-7/img-2.jpg"],
 
               description:
                 "Construction and upgrading of an accessroad including earthworks drainage systems and final surfacing",
@@ -2858,7 +2858,7 @@
             {
               title: "Community Road Development",
 
-              images: ["assets/images/projects/project-7/img-3.jpg"],
+              image: ["assets/images/projects/civil/roads/project-7/img-3.jpg"],
             },
           ],
         },
@@ -2870,25 +2870,31 @@
           specs: "Multiple completed bridge projects",
           desc: "A collection of multiple bridge projects developed by the company including upgrades and surface improvements",
           tags: ["civil works", "Bridge Construction projects"],
-          image: "assets/images/projects/project-8/img-1.jpg",
+          image: "assets/images/projects/civil/bridges/project-8/img-1.jpg",
 
           bridge: [
             {
               title: "Projet Horizon Bridge",
 
-              images: ["assets/images/projects/project-8/img-2.jpg"],
+              image: [
+                "assets/images/projects/civil/bridges/project-8/img-2.jpg",
+              ],
               desc: "Pre-cast concrete bridge completed in 2025 to connect communities",
             },
 
             {
               title: "Bridge link development",
-              images: ["assets/images/projects/project-8/img-3"],
+              image: [
+                "assets/images/projects/civil/bridges/project-8/img-3.jpg",
+              ],
               desc: "Construction of a durable bridge structure designed to improve connectivity, enhance transport access, and provide a reliable crossing solution.",
             },
 
             {
               title: "Mgumo River Bridge",
-              images: ["assets/images/projects/project-8/img-4"],
+              image: [
+                "assets/images/projects/civil/bridges/project-8/img-4.jpg",
+              ],
 
               desc: "Reinforced concrete bridge construction delivering strength, stability, and dependable access across challenging terrain.",
             },
@@ -2902,13 +2908,13 @@
           specs: "click to see all projects",
           desc: "",
           tags: ["Civil Works", "Water Works"],
-          image: "assets/images/projects/projects-9/img-1.jpg",
+          image: "assets/images/projects/civil/waterworks/project-9/img-1.jpg",
 
           waterworks: [
             {
               title: "",
 
-              images: [],
+              image: [],
 
               desc: "",
             },
@@ -2916,7 +2922,7 @@
             {
               title: "",
 
-              images: [],
+              image: [],
 
               desc: "",
             },
@@ -2926,17 +2932,37 @@
 
       // BUILD GALLERY AUTOMATICALLY
 
-      function getProjectViews(projectId) {
-        const base = `assets/images/projects/project-${projectId}`;
+      function getProjectViews(project) {
+        // Civil projects
+        if (project.type === "civil") {
+          let image = [];
 
-        if (projectId === 7 || projectId === 8 || projectId === 9) {
-          return [
-            { label: "Image 1", src: `${base}/img-1.jpg` },
-            { label: "Image 2", src: `${base}/img-2.jpg` },
-            { label: "Image 3", src: `${base}/img-3.jpg` },
-            { label: "Image 4", src: `${base}/img-4.jpg` },
-          ];
+          if (project.roads) {
+            project.roads.forEach((item) => {
+              images.push(...item.image);
+            });
+          }
+
+          if (project.bridge) {
+            project.bridge.forEach((item) => {
+              images.push(...item.image);
+            });
+          }
+
+          if (project.waterworks) {
+            project.waterworks.forEach((item) => {
+              images.push(...item.image);
+            });
+          }
+
+          return image.map((img, index) => ({
+            label: `Image ${index + 1}`,
+            src: img,
+          }));
         }
+
+        // Residential projects
+        const base = `assets/images/projects/residential/project-${project.id}`;
 
         return [
           { label: "Front", src: `${base}/front.jpg` },
@@ -3039,7 +3065,7 @@
 
       function renderDetail() {
         const p = activeProj;
-        const views = getProjectViews(p.id);
+        const views = getProjectViews(p);
 
         let roadsHTML = "";
 
@@ -3071,7 +3097,7 @@
 
         <h2>${r.title}</h2>
 
-        <p>${r.description}</p>
+        <p>${r.desc}</p>
 
 
         </div>
@@ -3115,7 +3141,7 @@
 
         <h2>${r.title}</h2>
 
-        <p>${r.description}</p>
+        <p>${r.desc}</p>
 
 
         </div>
