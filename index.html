@@ -597,6 +597,55 @@
         }
       }
 
+      /* CIVIL PROJECT CATEGORY GRID */
+
+      .civil-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 30px;
+        padding: 40px 0;
+      }
+
+      .civil-card {
+        background: white;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+      }
+
+      .civil-card img {
+        width: 100%;
+        height: 250px;
+        object-fit: cover;
+        display: block;
+      }
+
+      .civil-info {
+        padding: 25px;
+      }
+
+      .civil-info h2 {
+        margin-bottom: 15px;
+      }
+
+      .civil-info p {
+        line-height: 1.6;
+        color: #666;
+      }
+
+      /*RESPONSIVENESS*/
+      @media (max-width: 900px) {
+        .civil-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      @media (max-width: 600px) {
+        .civil-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
       /* DETAIL */
 
       .detail-back {
@@ -2056,6 +2105,8 @@
     <div class="page" id="page-projects">
       <div id="projects-list">
         <div class="proj-header">
+          <div class="detail-back" onclick="goTo('home')">← Back to Home</div>
+
           <h1>Our Recent Builds</h1>
           <p>
             We take pride in delivering high quality residential and commercial
@@ -2939,19 +2990,19 @@
 
           if (project.roads) {
             project.roads.forEach((item) => {
-              images.push(...item.image);
+              image.push(...item.image);
             });
           }
 
           if (project.bridge) {
             project.bridge.forEach((item) => {
-              images.push(...item.image);
+              image.push(...item.image);
             });
           }
 
           if (project.waterworks) {
             project.waterworks.forEach((item) => {
-              images.push(...item.image);
+              image.push(...item.image);
             });
           }
 
@@ -2990,26 +3041,26 @@
             .map(
               (p) => `
 
-      <div class="proj-card"
-           onclick="openProject(${p.id})">
+            <div class="proj-card"
+                 onclick="openProject(${p.id})">
 
-        <div class="proj-card-img"
-             style="
-               background-image:url('${p.image}');
-               background-size:cover;
-               background-position:center;
-             ">
-        </div>
+              <div class="proj-card-img"
+                   style="
+                     background-image:url('${p.image}');
+                     background-size:cover;
+                     background-position:center;
+                   ">
+              </div>
 
-        <div class="proj-card-body">
-          <h3>${p.title}</h3>
-          <p class="specs">${p.specs}</p>
-          <span class="vl">View Project</span>
-        </div>
+              <div class="proj-card-body">
+                <h3>${p.title}</h3>
+                <p class="specs">${p.specs}</p>
+                <span class="vl">View Project</span>
+              </div>
 
-      </div>
+            </div>
 
-    `,
+          `,
             )
             .join("");
         }
@@ -3019,44 +3070,121 @@
             .map(
               (p) => `
 
-      <div class="proj-card"
-           onclick="openProject(${p.id})">
+            <div class="proj-card"
+                 onclick="openProject(${p.id})">
 
-        <div class="proj-card-img"
-             style="
-               background-image:url('${p.image}');
-               background-size:cover;
-               background-position:center;
-             ">
-        </div>
+              <div class="proj-card-img"
+                   style="
+                   background-image:url('${p.image}');
+                   background-size:cover;
+                   background-position:center;
+                   ">
+              </div>
 
-        <div class="proj-card-body">
-          <h3>${p.title}</h3>
-          <p class="specs">${p.specs}</p>
-          <span class="vl">View Project</span>
-        </div>
+              <div class="proj-card-body">
+                <h3>${p.title}</h3>
+                <p class="specs">${p.specs}</p>
+                <span class="vl">View Projects</span>
+              </div>
 
-      </div>
+            </div>
 
-    `,
+            `,
             )
             .join("");
         }
       }
 
+      function renderCivilCategory(project) {
+        let items = [];
+
+        if (project.roads) {
+          items = project.roads;
+        }
+
+        if (project.bridge) {
+          items = project.bridge;
+        }
+
+        if (project.waterworks) {
+          items = project.waterworks;
+        }
+
+        document.getElementById("project-detail").innerHTML = `
+
+        <div class="detail-back" onclick="closeDetail()">
+        ← Back to Projects
+        </div>
+
+
+        <div class="detail-hero">
+
+        <h1>${project.title}</h1>
+
+        <div class="specs">
+        ${project.specs}
+        </div>
+
+        <p class="desc">
+        ${project.desc}
+        </p>
+
+        </div>
+
+
+        <div class="civil-grid">
+
+
+        ${items
+          .map(
+            (item) => `
+
+        <div class="civil-card">
+
+
+        <img src="${item.image[0]}">
+
+
+        <div class="civil-info">
+
+        <h2>${item.title}</h2>
+
+        <p>
+        ${item.description || item.desc || ""}
+        </p>
+
+
+        </div>
+
+        </div>
+
+
+        `,
+          )
+          .join("")}
+
+
+
+        </div>
+
+        `;
+      }
+
       // OPEN PROJECT
 
-      function openProject(id) {
+      function openProject(id, type) {
         activeProj = projects.find((p) => p.id === id);
         activeView = 0;
 
         document.getElementById("projects-list").style.display = "none";
 
-        const det = document.getElementById("project-detail");
+        document.getElementById("project-detail").style.display = "block";
 
-        det.style.display = "block";
-
-        renderDetail();
+        if (activeProj.type === "civil") {
+          renderCivilCategory(activeProj);
+        } else {
+          renderDetail();
+        }
 
         window.scrollTo(0, 0);
       }
@@ -3072,43 +3200,43 @@
         if (p.roads) {
           roadsHTML = `
 
-        <div class="roads-section">
+              <div class="roads-section">
 
-        ${p.roads
-          .map(
-            (r) => `
+              ${p.roads
+                .map(
+                  (r) => `
 
-        <div class="road-item">
+              <div class="road-item">
 
-        <div class="road-images">
+              <div class="road-images">
 
-        ${r.images
-          .map(
-            (img) => `
+              ${r.image
+                .map(
+                  (img) => `
 
-        <img src="${img}">
+              <img src="${img}">
 
-        `,
-          )
-          .join("")}
+              `,
+                )
+                .join("")}
 
-        </div>
-
-
-        <h2>${r.title}</h2>
-
-        <p>${r.desc}</p>
+              </div>
 
 
-        </div>
+              <h2>${r.title}</h2>
 
-        `,
-          )
-          .join("")}
+              <p>${r.desc}</p>
 
-        </div>
 
-        `;
+              </div>
+
+              `,
+                )
+                .join("")}
+
+              </div>
+
+              `;
         }
 
         let bridgeHTML = "";
@@ -3116,146 +3244,142 @@
         if (p.bridge) {
           bridgeHTML = `
 
-        <div class="bridge-section">
+              <div class="bridge-section">
 
-        ${p.bridge
-          .map(
-            (r) => `
+              ${p.bridge
+                .map(
+                  (r) => `
 
-        <div class="bridge-item">
+              <div class="bridge-item">
 
-        <div class="bridge-images">
+              <div class="bridge-images">
 
-        ${r.images
-          .map(
-            (img) => `
+              ${r.image
+                .map(
+                  (img) => `
 
-        <img src="${img}">
+              <img src="${img}">
 
-        `,
-          )
-          .join("")}
+              `,
+                )
+                .join("")}
 
-        </div>
-
-
-        <h2>${r.title}</h2>
-
-        <p>${r.desc}</p>
+              </div>
 
 
-        </div>
+              <h2>${r.title}</h2>
 
-        `,
-          )
-          .join("")}
+              <p>${r.desc}</p>
 
-        </div>
 
-        `;
+              </div>
+
+              `,
+                )
+                .join("")}
+                </div>
+                `;
         }
 
         document.getElementById("project-detail").innerHTML = `
 
-    <div class="detail-back" onclick="closeDetail()">
-      ← Back to Projects
-    </div>
+          <div class="detail-back" onclick="closeDetail()">
+            ← Back to Projects
+          </div>
 
-    <div class="detail-hero">
-      <h1>${p.title}</h1>
-      <div class="specs">${p.specs}</div>
-      <p class="desc">${p.desc}</p>
+          <div class="detail-hero">
+            <h1>${p.title}</h1>
+            <div class="specs">${p.specs}</div>
+            <p class="desc">${p.desc}</p>
 
-      <div class="tags-row">
-        ${p.tags.map((t) => `<span class="tag">${t}</span>`).join("")}
-      </div>
-    </div>
+            <div class="tags-row">
+              ${p.tags.map((t) => `<span class="tag">${t}</span>`).join("")}
+            </div>
+          </div>
 
-    <div class="gallery-section">
+          <div class="gallery-section">
 
-      <div class="gallery-lbl">Project Gallery</div>
+            <div class="gallery-lbl">Project Gallery</div>
 
-      <div class="gallery-main" id="gm">
+            <div class="gallery-main" id="gm">
 
-        <div
-          class="gm-ph"
-          style="
-            background-image:url('${views[0].src}');
-            background-size:cover;
-            background-position:center;
-          ">
-        </div>
+              <div
+                class="gm-ph"
+                style="
+                  background-image:url('${views[0].src}');
+                  background-size:cover;
+                  background-position:center;
+                ">
+              </div>
 
-        <div class="view-badge">
-          ${views[0].label}
-        </div>
+              <div class="view-badge">
+                ${views[0].label}
+              </div>
 
-      </div>
-
-      <div class="gallery-thumbs">
-
-        ${views
-          .map(
-            (v, i) => `
-
-          <div
-            class="g-thumb ${i === 0 ? "active" : ""}"
-            onclick="switchView(${i})">
-
-            <div
-              class="g-thumb-ph"
-              style="
-                background-image:url('${v.src}');
-                background-size:cover;
-                background-position:center;
-              ">
             </div>
 
-            <div class="g-thumb-lbl">
-              ${v.label}
+            <div class="gallery-thumbs">
+
+              ${views
+                .map(
+                  (v, i) => `
+
+                <div
+                  class="g-thumb ${i === 0 ? "active" : ""}"
+                  onclick="switchView(${i})">
+
+                  <div
+                    class="g-thumb-ph"
+                    style="
+                      background-image:url('${v.src}');
+                      background-size:cover;
+                      background-position:center;
+                    ">
+                  </div>
+
+                  <div class="g-thumb-lbl">
+                    ${v.label}
+                  </div>
+
+                </div>
+
+              `,
+                )
+                .join("")}
+
             </div>
 
           </div>
 
-        `,
-          )
-          .join("")}
+          ${roadsHTML}
+          ${bridgeHTML}
 
-      </div>
+      ${
+        p.type === "residential"
+          ? `
 
-    </div>
+        <div class="detail-cards">
 
-    ${roadsHTML}
-    ${bridgeHTML} 
+          <div class="d-card">
+            <h4>Property Features</h4>
+            <ul>${p.features.map((f) => `<li>${f}</li>`).join("")}</ul>
+          </div>
 
-${
-  p.type === "residential"
-    ? `
+          <div class="d-card">
+            <h4>Interior Highlights</h4>
+            <ul>${p.interior.map((f) => `<li>${f}</li>`).join("")}</ul>
+          </div>
 
-  <div class="detail-cards">
+          <div class="d-card full">
+            <h4>Landscaping</h4>
+            <ul><li>${p.landscape}</li></ul>
+          </div>
 
-    <div class="d-card">
-      <h4>Property Features</h4>
-      <ul>${p.features.map((f) => `<li>${f}</li>`).join("")}</ul>
-    </div>
-
-    <div class="d-card">
-      <h4>Interior Highlights</h4>
-      <ul>${p.interior.map((f) => `<li>${f}</li>`).join("")}</ul>
-    </div>
-
-    <div class="d-card full">
-      <h4>Landscaping</h4>
-      <ul><li>${p.landscape}</li></ul>
-    </div>
-
-  </div>
-
-  `
-    : ""
-}
-
-`;
+        </div>
+        `
+          : ""
+      }
+        `;
       }
 
       // SWITCH GALLERY IMAGE
@@ -3263,24 +3387,24 @@ ${
       function switchView(i) {
         activeView = i;
 
-        const views = getProjectViews(activeProj.id);
+        const views = getProjectViews(activeProj);
 
         document.getElementById("gm").innerHTML = `
 
-    <div
-      class="gm-ph"
-      style="
-        background-image:url('${views[i].src}');
-        background-size:cover;
-        background-position:center;
-      ">
-    </div>
+          <div
+            class="gm-ph"
+            style="
+              background-image:url('${views[i].src}');
+              background-size:cover;
+              background-position:center;
+            ">
+          </div>
 
-    <div class="view-badge">
-      ${views[i].label}
-    </div>
+          <div class="view-badge">
+            ${views[i].label}
+          </div>
 
-  `;
+        `;
 
         document.querySelectorAll(".g-thumb").forEach((thumb, index) => {
           thumb.classList.toggle("active", index === i);
@@ -3377,7 +3501,7 @@ ${
       function triggerHandover() {
         botState = "HANDOVER";
 
-        const clientMsg = `Hi, I'm reaching out about my project [${REF}]`;
+        const clientMsg = "Hi, I'm reaching out about my project [${REF}]";
         const waUrl = `https://wa.me/${WA}?text=${encodeURIComponent(clientMsg)}`;
 
         const summary = [
